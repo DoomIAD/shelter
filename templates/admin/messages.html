@@ -1,0 +1,52 @@
+<!-- Evan Stone and David Adams -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Messages</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <main class="admin-page">
+        <h1>Contact Messages</h1>
+
+        <a href="{{ url_for('admin.dashboard') }}">Back to Dashboard</a>
+
+        {% if messages %}
+            <div class="animal-table-wrapper">
+                <table class="animal-table">
+                    <thead>
+                        <tr>
+                            <th>Sender</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Submitted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for message in messages %}
+                            <tr>
+                                <td>
+                                    <a href="{{ url_for('admin_messages.detail', message_id=message.message_id) }}">
+                                        {{ message.name }}
+                                    </a>
+                                </td>
+                                <td>{{ message.email }}</td>
+                                <td>{{ message.subject }}</td>
+                                <td>{{ message.submitted_at }}</td>
+                                <td>{{ message.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>There are currently no contact messages.</p>
+        {% endif %}
+    </main>
+</body>
+</html>

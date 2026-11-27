@@ -1,3 +1,4 @@
+# Evan Stone and David Adams
 import sqlite3
 from getpass import getpass
 from werkzeug.security import generate_password_hash
@@ -134,7 +135,7 @@ def init_db():
                 record_id INTEGER PRIMARY KEY AUTOINCREMENT,
                 animal_id INTEGER NOT NULL UNIQUE,
                 vaccinations TEXT NOT NULL,
-                is_spayed_neutered INTEGER NOT NULL DEFAULT 0,
+                is_spayed_neutered INTEGER DEFAULT NULL,
                 dietary_needs TEXT NOT NULL,
                 behavior TEXT NOT NULL,
                 special_care TEXT,
@@ -202,6 +203,16 @@ def init_db():
                 FOREIGN KEY (user_id) REFERENCES Users(user_id),
                 FOREIGN KEY (shift_id) REFERENCES VolunteerShifts(shift_id),
                 FOREIGN KEY (reviewed_by) REFERENCES Users(user_id)
+            );
+
+            CREATE TABLE IF NOT EXISTS ContactMessages (
+                message_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                name TEXT NOT NULL,
+                email TEXT NOT NULL,
+                subject TEXT NOT NULL,
+                message TEXT NOT NULL,
+                submitted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                status TEXT NOT NULL DEFAULT 'new'
             );
         """)
         conn.executemany(

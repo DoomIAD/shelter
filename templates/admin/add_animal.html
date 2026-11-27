@@ -1,4 +1,4 @@
-
+<!-- Evan Stone and David Adams -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -129,6 +129,59 @@
                         id="image"
                         name="image"
                         accept="image/png,image/jpeg,image/gif,image/webp">
+                </div>
+
+                <hr>
+
+                <h2>Medical and Care Information</h2>
+
+                <div class="application-form__field">
+                    <label for="vaccinations">Vaccinations</label>
+                    <textarea
+                        id="vaccinations"
+                        name="vaccinations"
+                        rows="3"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="is_spayed_neutered">Spayed/Neutered?</label>
+                    <select id="is_spayed_neutered" name="is_spayed_neutered" required>
+                        <option value="">Select an option</option>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                        <option value="unknown">Unknown</option>
+                    </select>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="dietary_needs">Dietary Needs</label>
+                    <textarea
+                        id="dietary_needs"
+                        name="dietary_needs"
+                        rows="3"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="behavior">Behavioral Information</label>
+                    <textarea
+                        id="behavior"
+                        name="behavior"
+                        rows="3"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="special_care">Special Care Requirements</label>
+                    <textarea
+                        id="special_care"
+                        name="special_care"
+                        rows="3"
+                    ></textarea>
                 </div>
 
                 <button type="submit" class="animal-management__add-button">

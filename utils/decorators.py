@@ -1,3 +1,5 @@
+# Evan Stone and David Adams
+
 from functools import wraps
 from flask import flash, redirect, url_for
 from utils.auth_helpers import get_current_user

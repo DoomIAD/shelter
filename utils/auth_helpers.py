@@ -1,3 +1,5 @@
+# Evan Stone and David Adams
+
 from flask import session
 from database.database import get_db
 

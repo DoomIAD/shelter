@@ -1,3 +1,5 @@
+# Evan Stone and David Adams
+
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from database.database import get_db, init_db
 from settings import SECRET_KEY
@@ -14,6 +16,8 @@ from routes.admin_users import admin_users
 from routes.account import account
 from routes.applications import applications
 from routes.admin_volunteering import admin_volunteering
+from routes.contact import contact
+from routes.admin_messages import admin_messages
 
 # DB getters/setters
 from database.animals_access import get_all_animals, get_single_animal
@@ -31,6 +35,8 @@ app.register_blueprint(admin_users)
 app.register_blueprint(account)
 app.register_blueprint(applications)
 app.register_blueprint(admin_volunteering)
+app.register_blueprint(contact)
+app.register_blueprint(admin_messages)
 
 init_db()
 autofill_animals()

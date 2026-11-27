@@ -1,3 +1,5 @@
+<!-- Evan Stone and David Adams -->
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -37,13 +39,19 @@
         <!-- User Actions -->
         <div class="navbar__user-actions">
           {% if current_user %}
-          <a href="account" class="nav-link nav-link--login"
-            >{{ current_user["first_name"] }}</a
-          >
+            <a href="{{ url_for('account.index') }}" class="nav-link nav-link--login">
+                {{ current_user["first_name"] }}
+            </a>
 
-          {% if current_user["role"] == "admin" %}
-          <p>Administrator Account</p>
-          {% endif %} {% else %}
+            <a href="{{ url_for('auth.logout') }}" class="nav-link nav-link--login">
+                Log Out
+            </a>
+
+            {% if current_user["role"] == "admin" %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                    Administrator Account
+                </a>
+            {% endif %} {% else %}
           <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login"
             >Log In</a
           >

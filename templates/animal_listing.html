@@ -1,3 +1,5 @@
+<!-- Evan Stone and David Adams -->
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -29,7 +31,9 @@
         <nav class="navbar__main-nav">
           <ul class="nav-list">
             <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="volunteer" class="nav-link">Volunteer</a></li>
+            <li><a href="{{ url_for('applications.volunteer') }}" class="nav-link">
+                    Volunteer
+                </a></li>
             <li><a href="contact" class="nav-link">Contact Us</a></li>
           </ul>
         </nav>
@@ -94,12 +98,53 @@
 
           <p>{{ animal.description }}</p>
 
+
+          <section class="animal-listing__medical">
+              <h2>Medical and Care Information</h2>
+
+              <div>
+                  <h3>Vaccinations</h3>
+                  <p>{{ animal.vaccinations or 'Information not provided.' }}</p>
+              </div>
+
+              <div>
+                  <h3>Spayed/Neutered</h3>
+                  <p>
+                      {% if animal.is_spayed_neutered == 1 %}
+                          Yes
+                      {% elif animal.is_spayed_neutered == 0 %}
+                          No
+                      {% else %}
+                          Unknown
+                      {% endif %}
+                  </p>
+              </div>
+
+              <div>
+                  <h3>Dietary Needs</h3>
+                  <p>{{ animal.dietary_needs or 'No dietary information provided.' }}</p>
+              </div>
+
+              <div>
+                  <h3>Behavioral Information</h3>
+                  <p>{{ animal.behavior or 'No behavioral information provided.' }}</p>
+              </div>
+
+              {% if animal.special_care %}
+              <div>
+                  <h3>Special Care Requirements</h3>
+                  <p>{{ animal.special_care }}</p>
+              </div>
+              {% endif %}
+          </section>
+
+
           <!-- Buttons -->
           <div class="animal-listing__actions">
             <!-- Checks the availability of the animal. If unavailable, don't let them adopt! -->
             {% if animal.status == "available" %}
             <a
-              href="/adoption_application/{{ animal.animal_id }}"
+              href="/adoption/{{ animal.animal_id }}"
               class="animal-listing__apply"
             >
               Apply for Adoption

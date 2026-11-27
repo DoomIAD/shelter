@@ -1,3 +1,4 @@
+# Evan Stone and David Adams
 from database.database import get_db
 
 def autofill_animals():

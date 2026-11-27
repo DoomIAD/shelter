@@ -1,0 +1,145 @@
+<!-- Evan Stone and David Adams -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Us - Animal Shelter</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="navbar__container">
+            <h2>Animal Shelter</h2>
+
+            <nav class="navbar__main-nav">
+                <ul class="nav-list">
+                    <li><a href="/" class="nav-link">Home</a></li>
+                    <li>
+                        <a href="{{ url_for('applications.volunteer') }}" class="nav-link">
+                            Volunteer
+                        </a>
+                    </li>
+                    <li><a href="{{ url_for('contact.index') }}" class="nav-link">Contact Us</a></li>
+                </ul>
+            </nav>
+
+            <div class="navbar__user-actions">
+                {% if current_user %}
+                    <a href="{{ url_for('account.index') }}" class="nav-link nav-link--login">
+                        {{ current_user["first_name"] }}
+                    </a>
+
+                    <a href="{{ url_for('auth.logout') }}" class="nav-link nav-link--login">
+                        Log Out
+                    </a>
+
+                    {% if current_user["role"] == "admin" %}
+                        <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+                            Administrator Account
+                        </a>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login">
+                        Log In
+                    </a>
+                    <a href="{{ url_for('auth.register') }}" class="nav-link nav-link--cta">
+                        Sign Up
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </header>
+
+    <main class="contact-page">
+        <section class="contact-page__header">
+            <h1>Contact Us</h1>
+            <p>
+                Have questions about adoption, volunteering, or our animals?
+                We'd be happy to hear from you.
+            </p>
+        </section>
+
+        <div class="contact-page__content">
+
+            <!-- Shelter contact information -->
+            <section class="contact-page__information">
+                <h2>Shelter Information</h2>
+
+                <div>
+                    <h3>Address</h3>
+                    <p>123 Shelter Street, Springfield, MO 65806</p>
+                </div>
+
+                <div>
+                    <h3>Phone</h3>
+                    <p>(417) 555-0100</p>
+                </div>
+
+                <div>
+                    <h3>Email</h3>
+                    <p>shelter@gmail.com</p>
+                </div>
+
+                <div>
+                    <h3>Operating Hours</h3>
+                    <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                    <p>Saturday: 10:00 AM - 4:00 PM</p>
+                    <p>Sunday: Closed</p>
+                </div>
+
+                <div>
+                    <h3>Follow Us</h3>
+                    <p>
+                        <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                            Facebook
+                        </a>
+                    </p>
+                    <p>
+                        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">
+                            Instagram
+                        </a>
+                    </p>
+                </div>
+            </section>
+
+            <!-- Contact form -->
+            <section class="contact-page__form">
+                <h2>Send Us a Message</h2>
+
+                <form method="POST" action="{{ url_for('contact.index') }}">
+                    <div class="application-form__field">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="application-form__field">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="application-form__field">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="application-form__field">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required></textarea>
+                    </div>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </section>
+
+        </div>
+    </main>
+</body>
+</html>
