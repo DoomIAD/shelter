@@ -11,6 +11,9 @@ from routes.admin import admin
 from routes.admin_animals import admin_animals
 from routes.admin_applications import admin_applications
 from routes.admin_users import admin_users
+from routes.account import account
+from routes.applications import applications
+from routes.admin_volunteering import admin_volunteering
 
 # DB getters/setters
 from database.animals_access import get_all_animals, get_single_animal
@@ -25,6 +28,9 @@ app.register_blueprint(admin)
 app.register_blueprint(admin_animals)
 app.register_blueprint(admin_applications)
 app.register_blueprint(admin_users)
+app.register_blueprint(account)
+app.register_blueprint(applications)
+app.register_blueprint(admin_volunteering)
 
 init_db()
 autofill_animals()

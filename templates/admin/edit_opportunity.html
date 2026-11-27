@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Volunteer Opportunity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy the admin navigation bar from your other admin pages here -->
+
+    <main class="animal-management">
+        <h1>Edit Volunteer Opportunity</h1>
+
+        <form method="POST" class="application-form">
+
+            <div class="application-form__field">
+                <label for="title">Opportunity Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    value="{{ opportunity['title'] }}"
+                    required
+                >
+            </div>
+
+            <div class="application-form__field">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="6"
+                    required
+                >{{ opportunity['description'] }}</textarea>
+            </div>
+
+            <button type="submit">Save Changes</button>
+
+            <a href="{{ url_for('admin_volunteering.opportunities') }}">
+                Cancel
+            </a>
+
+        </form>
+    </main>
+
+</body>
+</html>

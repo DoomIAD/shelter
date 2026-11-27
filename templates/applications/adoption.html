@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adoption Application - Shelter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy the navigation markup from your homepage here -->
+
+    <main class="application-page">
+
+        <header class="application-page__header">
+            <h1>Adoption Application</h1>
+            <p>Complete the form below to apply to adopt this animal.</p>
+        </header>
+
+        <section class="application-animal">
+            {% if animal['image_path'] %}
+                <img
+                    src="{{ url_for('static', filename='images/animals/' ~ animal['animal_id'] ~ '.' ~ animal['image_path']) }}"
+                    alt="{{ animal['name'] }}"
+                    class="application-animal__image"
+                >
+            {% endif %}
+
+            <div class="application-animal__details">
+                <h2>{{ animal['name'] }}</h2>
+
+                <p><strong>Type:</strong> {{ animal['type'] }}</p>
+                <p><strong>Breed:</strong> {{ animal['breed'] }}</p>
+                <p><strong>Age:</strong> {{ animal['age_months'] }} months</p>
+                <p><strong>Size:</strong> {{ animal['size'] }}</p>
+                <p><strong>Sex:</strong> {{ animal['sex'] }}</p>
+
+                {% if animal['description'] %}
+                    <p>{{ animal['description'] }}</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="application-form-section">
+            <h2>Your Information</h2>
+
+            <form method="POST">
+
+                <div class="application-form__field">
+                    <label for="address_line">Street Address</label>
+                    <input
+                        type="text"
+                        id="address_line"
+                        name="address_line"
+                        required
+                    >
+                </div>
+
+                <div class="application-form__field">
+                    <label for="city">City</label>
+                    <input
+                        type="text"
+                        id="city"
+                        name="city"
+                        required
+                    >
+                </div>
+
+                <div class="application-form__field">
+                    <label for="state">State</label>
+                    <input
+                        type="text"
+                        id="state"
+                        name="state"
+                        required
+                    >
+                </div>
+
+                <div class="application-form__field">
+                    <label for="zip_code">ZIP Code</label>
+                    <input
+                        type="text"
+                        id="zip_code"
+                        name="zip_code"
+                        required
+                    >
+                </div>
+
+                <div class="application-form__field">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        required
+                    >
+                </div>
+
+                <div class="application-form__field">
+                    <label for="living_situation">Living Situation</label>
+                    <textarea
+                        id="living_situation"
+                        name="living_situation"
+                        rows="4"
+                        placeholder="Describe your current living situation, including whether you rent or own."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="pet_experience">Previous Pet Experience</label>
+                    <textarea
+                        id="pet_experience"
+                        name="pet_experience"
+                        rows="4"
+                        placeholder="Tell us about any pets you currently have or have owned in the past."
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="application-form__field">
+                    <label for="additional_info">Additional Information</label>
+                    <textarea
+                        id="additional_info"
+                        name="additional_info"
+                        rows="4"
+                        placeholder="Anything else you'd like us to know? (Optional)"
+                    ></textarea>
+                </div>
+
+                <button type="submit">
+                    Submit Application
+                </button>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Volunteer Opportunities - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy your existing admin navigation here -->
+
+    <main class="animal-management">
+
+        <div class="animal-management__toolbar">
+            <h1>Volunteer Opportunities</h1>
+
+            <a href="{{ url_for('admin_volunteering.create_opportunity') }}"
+               class="animal-management__add-button">
+                Create Opportunity
+            </a>
+        </div>
+
+        <div class="animal-table-wrapper">
+            <table class="animal-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Description</th>
+                        <th>Number of Shifts</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for opportunity in opportunities %}
+                        <tr>
+                            <td><a href="{{ url_for(
+                                    'admin_volunteering.shifts',
+                                    opportunity_id=opportunity['opportunity_id']
+                                ) }}">
+                                    {{ opportunity['title'] }}
+                                </a>
+                            </td>
+                            <td>{{ opportunity['description'] }}</td>
+                            <td>{{ opportunity['shift_count'] }}</td>
+                            <td><a href="{{ url_for(
+                                'admin_volunteering.edit_opportunity',
+                                opportunity_id=opportunity['opportunity_id']
+                            ) }}">
+                                Edit
+                            </a></td>
+
+                            <td><form
+                                method="POST"
+                                action="{{ url_for(
+                                    'admin_volunteering.delete_opportunity',
+                                    opportunity_id=opportunity['opportunity_id']
+                                ) }}"
+                                onsubmit="return confirm('Are you sure you want to delete this opportunity?');"
+                            >
+                                <button type="submit">Delete</button>
+                            </form></td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="3">No volunteer opportunities have been created.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <a href="{{ url_for('admin.dashboard') }}">Back to Dashboard</a>
+
+    </main>
+
+</body>
+</html>

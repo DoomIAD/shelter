@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Create Volunteer Opportunity</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy your existing admin navigation here -->
+
+    <main class="animal-management">
+
+        <div class="animal-management__toolbar">
+            <h1>Create Volunteer Opportunity</h1>
+        </div>
+
+        <form method="POST" class="animal-form">
+
+            <div class="animal-form__field">
+                <label for="title">Opportunity Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Dog Walking"
+                    required
+                >
+            </div>
+
+            <div class="animal-form__field">
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    rows="5"
+                    required
+                ></textarea>
+            </div>
+
+            <button type="submit" class="animal-management__add-button">
+                Create Opportunity
+            </button>
+
+            <a href="{{ url_for('admin_volunteering.opportunities') }}">
+                Cancel
+            </a>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

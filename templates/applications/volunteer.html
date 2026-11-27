@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Volunteer Opportunities</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy your public website navigation bar here -->
+
+    <main class="application-page">
+
+        <header class="application-page__header">
+            <h1>Volunteer Opportunities</h1>
+            <p>
+                Browse our available volunteer shifts and find an opportunity
+                to help our shelter.
+            </p>
+        </header>
+
+        {% if shifts %}
+            <div class="volunteer-shifts">
+
+                {% for shift in shifts %}
+                    <section class="volunteer-shift">
+
+                        <h2>{{ shift['title'] }}</h2>
+
+                        <p>{{ shift['description'] }}</p>
+
+                        <p>
+                            <strong>Date:</strong>
+                            {{ shift['shift_date'] }}
+                        </p>
+
+                        <p>
+                            <strong>Time:</strong>
+                            {{ shift['time_start'] }} -
+                            {{ shift['time_end'] }}
+                        </p>
+
+                        <p>
+                            <strong>Available Spaces:</strong>
+                            {{ shift['spots_remaining'] }}
+                        </p>
+
+                        <a href="{{ url_for(
+                            'applications.volunteer_apply',
+                            shift_id=shift['shift_id']
+                        ) }}">
+                            Apply for This Shift
+                        </a>
+
+                    </section>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <p>There are currently no available volunteer shifts.</p>
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

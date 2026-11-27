@@ -801,3 +801,121 @@ select {
     padding: 24px 0 48px;
   }
 }
+
+.account-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.account-page__header {
+    margin-bottom: 30px;
+}
+
+.account-section {
+    background-color: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 8px;
+}
+
+.account-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.account-form__field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 18px;
+}
+
+.account-form__field label {
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.account-form__field input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.account-section button {
+    padding: 10px 20px;
+    cursor: pointer;
+}
+
+.application-page {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.application-page__header {
+    margin-bottom: 30px;
+}
+
+.application-animal {
+    display: flex;
+    gap: 25px;
+    background-color: #fff;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+}
+
+.application-animal__image {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.application-animal__details h2 {
+    margin-top: 0;
+}
+
+.application-form-section {
+    background-color: #fff;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.application-form__field {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.application-form__field label {
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.application-form__field input,
+.application-form__field textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.application-form-section button {
+    padding: 12px 24px;
+    cursor: pointer;
+}
+
+@media (max-width: 650px) {
+    .application-animal {
+        flex-direction: column;
+    }
+
+    .application-animal__image {
+        width: 100%;
+        height: auto;
+        max-height: 300px;
+    }
+}

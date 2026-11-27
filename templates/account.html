@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Account - Shelter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy the navigation markup from your homepage here -->
+
+    <main class="account-page">
+
+        <div class="account-page__header">
+            <h1>My Account</h1>
+            <p>Manage your account information.</p>
+        </div>
+
+        <section class="account-section">
+            <h2>Personal Information</h2>
+
+            <form method="POST" action="{{ url_for('account.update') }}">
+
+                <div class="account-form__field">
+                    <label for="first_name">First Name</label>
+                    <input
+                        type="text"
+                        id="first_name"
+                        name="first_name"
+                        value="{{ user['first_name'] }}"
+                        required
+                    >
+                </div>
+
+                <div class="account-form__field">
+                    <label for="last_name">Last Name</label>
+                    <input
+                        type="text"
+                        id="last_name"
+                        name="last_name"
+                        value="{{ user['last_name'] }}"
+                        required
+                    >
+                </div>
+
+                <div class="account-form__field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ user['email'] }}"
+                        required
+                    >
+                </div>
+
+                <div class="account-form__field">
+                    <label for="phone">Phone Number</label>
+                    <input
+                        type="tel"
+                        id="phone"
+                        name="phone"
+                        value="{{ user['phone'] or '' }}"
+                    >
+                </div>
+
+                <button type="submit">Save Changes</button>
+
+            </form>
+        </section>
+
+        <section class="account-section">
+            <h2>Account Information</h2>
+
+            <p>
+                <strong>Account ID:</strong>
+                {{ user['user_id'] }}
+            </p>
+
+            <p>
+                <strong>Member Since:</strong>
+                {{ user['created_at'] }}
+            </p>
+        </section>
+
+        <section class="account-section">
+            <h2>Change Password</h2>
+
+            <form method="POST" action="{{ url_for('account.change_password') }}">
+
+                <div class="account-form__field">
+                    <label for="current_password">Current Password</label>
+                    <input
+                        type="password"
+                        id="current_password"
+                        name="current_password"
+                        required
+                    >
+                </div>
+
+                <div class="account-form__field">
+                    <label for="new_password">New Password</label>
+                    <input
+                        type="password"
+                        id="new_password"
+                        name="new_password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <div class="account-form__field">
+                    <label for="confirm_password">Confirm New Password</label>
+                    <input
+                        type="password"
+                        id="confirm_password"
+                        name="confirm_password"
+                        minlength="8"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Change Password</button>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>

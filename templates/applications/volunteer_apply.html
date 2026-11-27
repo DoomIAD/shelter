@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Volunteer Application</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Copy your public website navigation bar here -->
+
+    <main class="application-page">
+
+        <header class="application-page__header">
+            <h1>Volunteer Application</h1>
+            <p>Complete the form below to apply for this volunteer shift.</p>
+        </header>
+
+        <section class="application-animal">
+            <div class="application-animal__details">
+                <h2>{{ shift['title'] }}</h2>
+
+                <p>{{ shift['description'] }}</p>
+
+                <p>
+                    <strong>Date:</strong>
+                    {{ shift['shift_date'] }}
+                </p>
+
+                <p>
+                    <strong>Time:</strong>
+                    {{ shift['time_start'] }} - {{ shift['time_end'] }}
+                </p>
+
+                <p>
+                    <strong>Available Spaces:</strong>
+                    {{ shift['spots_remaining'] }}
+                </p>
+            </div>
+        </section>
+
+        <section class="application-form-section">
+            <h2>About You</h2>
+
+            <form method="POST" class="application-form">
+
+                <div class="application-form__field">
+                    <label for="application_info">
+                        Tell us a little about yourself and why you want to volunteer.
+                    </label>
+
+                    <textarea
+                        id="application_info"
+                        name="application_info"
+                        rows="6"
+                        required
+                    ></textarea>
+                </div>
+
+                <button type="submit">Submit Application</button>
+
+                <a href="{{ url_for('applications.volunteer') }}">
+                    Back to Volunteer Opportunities
+                </a>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>
