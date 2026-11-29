@@ -1,68 +1,112 @@
 <!-- Evan Stone and David Adams -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Volunteer Opportunities</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
+    <header class="navbar">
+      <div class="navbar__container">
+        <h2>Animal Shelter</h2>
 
-    <!-- Copy your public website navigation bar here -->
+        <!-- Main Navigation -->
+        <nav class="navbar__main-nav">
+          <ul class="nav-list">
+            <li><a href="/" class="nav-link">Home</a></li>
+            <li><a href="volunteer" class="nav-link">Volunteer</a></li>
+            <li><a href="contact" class="nav-link">Contact Us</a></li>
+          </ul>
+        </nav>
+
+        <!-- User Actions -->
+        <div class="navbar__user-actions">
+          {% if current_user %}
+          <a
+            href="{{ url_for('account.index') }}"
+            class="nav-link nav-link--login"
+          >
+            {{ current_user["first_name"] }}
+          </a>
+
+          <a
+            href="{{ url_for('auth.logout') }}"
+            class="nav-link nav-link--login"
+          >
+            Log Out
+          </a>
+
+          {% if current_user["role"] == "admin" %}
+          <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+            Administrator Account
+          </a>
+          {% endif %} {% else %}
+          <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login"
+            >Log In</a
+          >
+          <a
+            href="{{ url_for('auth.register') }}"
+            class="nav-link nav-link--cta"
+            >Sign Up</a
+          >
+          {% endif %}
+        </div>
+      </div>
+    </header>
 
     <main class="application-page">
+      <header class="application-page__header">
+        <h1>Volunteer Opportunities</h1>
+        <p>
+          Browse our available volunteer shifts and find an opportunity to help
+          our shelter.
+        </p>
+      </header>
 
-        <header class="application-page__header">
-            <h1>Volunteer Opportunities</h1>
-            <p>
-                Browse our available volunteer shifts and find an opportunity
-                to help our shelter.
-            </p>
-        </header>
+      {% if shifts %}
+      <div class="volunteer-shifts">
+        {% for shift in shifts %}
+        <section class="volunteer-shift">
+          <h2>{{ shift['title'] }}</h2>
 
-        {% if shifts %}
-            <div class="volunteer-shifts">
+          <p>{{ shift['description'] }}</p>
 
-                {% for shift in shifts %}
-                    <section class="volunteer-shift">
+          <p>
+            <strong>Date:</strong>
+            {{ shift['shift_date'] }}
+          </p>
 
-                        <h2>{{ shift['title'] }}</h2>
+          <p>
+            <strong>Time:</strong>
+            {{ shift['time_start'] }} - {{ shift['time_end'] }}
+          </p>
 
-                        <p>{{ shift['description'] }}</p>
+          <p>
+            <strong>Available Spaces:</strong>
+            {{ shift['spots_remaining'] }}
+          </p>
 
-                        <p>
-                            <strong>Date:</strong>
-                            {{ shift['shift_date'] }}
-                        </p>
-
-                        <p>
-                            <strong>Time:</strong>
-                            {{ shift['time_start'] }} -
-                            {{ shift['time_end'] }}
-                        </p>
-
-                        <p>
-                            <strong>Available Spaces:</strong>
-                            {{ shift['spots_remaining'] }}
-                        </p>
-
-                        <a href="{{ url_for(
+          <a
+            href="{{ url_for(
                             'applications.volunteer_apply',
                             shift_id=shift['shift_id']
-                        ) }}">
-                            Apply for This Shift
-                        </a>
-
-                    </section>
-                {% endfor %}
-
-            </div>
-        {% else %}
-            <p>There are currently no available volunteer shifts.</p>
-        {% endif %}
-
+                        ) }}"
+          >
+            Apply for This Shift
+          </a>
+        </section>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p>There are currently no available volunteer shifts.</p>
+      {% endif %}
     </main>
-
-</body>
+  </body>
 </html>

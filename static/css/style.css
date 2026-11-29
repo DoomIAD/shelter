@@ -685,8 +685,8 @@ select {
 }
 
 .animal-form__field {
-    margin-bottom: 10px;
-    margin-left: 20px;
+  margin-bottom: 10px;
+  margin-left: 20px;
 }
 
 /* Animal Listing */
@@ -751,6 +751,7 @@ select {
 
 .animal-listing__apply,
 .animal-listing__favorite {
+  color: #dc2626;
   border: 1px solid var(--line);
   border-radius: var(--r-sm);
   font: inherit;
@@ -781,7 +782,7 @@ select {
 
 .animal-listing__favorite {
   background: transparent;
-  color: var(--ink);
+  color: inherit;
   font-size: 26px;
   line-height: 1;
   min-width: 58px;
@@ -805,190 +806,190 @@ select {
 }
 
 .account-page {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
 }
 
 .account-page__header {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
 
 .account-section {
-    background-color: #fff;
-    padding: 25px;
-    margin-bottom: 25px;
-    border-radius: 8px;
+  background-color: #fff;
+  padding: 25px;
+  margin-bottom: 25px;
+  border-radius: 8px;
 }
 
 .account-section h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
+  margin-top: 0;
+  margin-bottom: 20px;
 }
 
 .account-form__field {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 18px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 18px;
 }
 
 .account-form__field label {
-    margin-bottom: 6px;
-    font-weight: bold;
+  margin-bottom: 6px;
+  font-weight: bold;
 }
 
 .account-form__field input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
 }
 
 .account-section button {
-    padding: 10px 20px;
-    cursor: pointer;
+  padding: 10px 20px;
+  cursor: pointer;
 }
 
 .application-page {
-    max-width: 900px;
-    margin: 40px auto;
-    padding: 20px;
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
 }
 
 .application-page__header {
-    margin-bottom: 30px;
+  margin-bottom: 30px;
 }
 
 .application-animal {
-    display: flex;
-    gap: 25px;
-    background-color: #fff;
-    padding: 25px;
-    margin-bottom: 30px;
-    border-radius: 8px;
+  display: flex;
+  gap: 25px;
+  background-color: #fff;
+  padding: 25px;
+  margin-bottom: 30px;
+  border-radius: 8px;
 }
 
 .application-animal__image {
-    width: 250px;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
+  width: 250px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 8px;
 }
 
 .application-animal__details h2 {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .application-form-section {
-    background-color: #fff;
-    padding: 25px;
-    border-radius: 8px;
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 8px;
 }
 
 .application-form__field {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 20px;
 }
 
 .application-form__field label {
-    font-weight: bold;
-    margin-bottom: 6px;
+  font-weight: bold;
+  margin-bottom: 6px;
 }
 
 .application-form__field input,
 .application-form__field textarea {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font-size: 1rem;
-    font-family: inherit;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
 }
 
 .application-form-section button {
-    padding: 12px 24px;
-    cursor: pointer;
+  padding: 12px 24px;
+  cursor: pointer;
 }
 
 @media (max-width: 650px) {
-    .application-animal {
-        flex-direction: column;
-    }
+  .application-animal {
+    flex-direction: column;
+  }
 
-    .application-animal__image {
-        width: 100%;
-        height: auto;
-        max-height: 300px;
-    }
+  .application-animal__image {
+    width: 100%;
+    height: auto;
+    max-height: 300px;
+  }
 }
 
 .animal-listing__medical {
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #ccc;
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ccc;
 }
 
 .animal-listing__medical h2 {
-    margin-bottom: 1rem;
+  margin-bottom: 1rem;
 }
 
 .animal-listing__medical h3 {
-    margin-bottom: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .animal-listing__medical p {
-    margin-top: 0;
-    margin-bottom: 1rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
 }
 
 .contact-page {
-    max-width: 1100px;
-    margin: 2rem auto;
-    padding: 0 1.5rem;
+  max-width: 1100px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
 }
 
 .contact-page__header {
-    text-align: center;
-    margin-bottom: 2rem;
+  text-align: center;
+  margin-bottom: 2rem;
 }
 
 .contact-page__content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
 }
 
 .contact-page__information,
 .contact-page__form {
-    background-color: #f5f5f5;
-    padding: 1.5rem;
-    border-radius: 8px;
+  background-color: #f5f5f5;
+  padding: 1.5rem;
+  border-radius: 8px;
 }
 
 .contact-page__information h3 {
-    margin-bottom: 0.25rem;
+  margin-bottom: 0.25rem;
 }
 
 .contact-page__information p {
-    margin-top: 0;
+  margin-top: 0;
 }
 
 .contact-page__form input,
 .contact-page__form textarea {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-    font: inherit;
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font: inherit;
 }
 
 .contact-page__form button {
-    padding: 0.75rem 1.5rem;
-    cursor: pointer;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
 }
 
 @media (max-width: 700px) {
-    .contact-page__content {
-        grid-template-columns: 1fr;
-    }
+  .contact-page__content {
+    grid-template-columns: 1fr;
+  }
 }

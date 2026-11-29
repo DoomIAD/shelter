@@ -31,10 +31,19 @@
         <nav class="navbar__main-nav">
           <ul class="nav-list">
             <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="{{ url_for('applications.volunteer') }}" class="nav-link">
-                    Volunteer
-                </a></li>
-            <li><a href="{{ url_for('contact.index') }}" class="nav-link">Contact Us</a></li>
+            <li>
+              <a
+                href="{{ url_for('applications.volunteer') }}"
+                class="nav-link"
+              >
+                Volunteer
+              </a>
+            </li>
+            <li>
+              <a href="{{ url_for('contact.index') }}" class="nav-link"
+                >Contact Us</a
+              >
+            </li>
           </ul>
         </nav>
 
@@ -98,46 +107,44 @@
 
           <p>{{ animal.description }}</p>
 
-
           <section class="animal-listing__medical">
-              <h2>Medical and Care Information</h2>
+            <h2>Medical and Care Information</h2>
 
-              <div>
-                  <h3>Vaccinations</h3>
-                  <p>{{ animal.vaccinations or 'Information not provided.' }}</p>
-              </div>
+            <div>
+              <h3>Vaccinations</h3>
+              <p>{{ animal.vaccinations or 'Information not provided.' }}</p>
+            </div>
 
-              <div>
-                  <h3>Spayed/Neutered</h3>
-                  <p>
-                      {% if animal.is_spayed_neutered == 1 %}
-                          Yes
-                      {% elif animal.is_spayed_neutered == 0 %}
-                          No
-                      {% else %}
-                          Unknown
-                      {% endif %}
-                  </p>
-              </div>
+            <div>
+              <h3>Spayed/Neutered</h3>
+              <p>
+                {% if animal.is_spayed_neutered == 1 %} Yes {% elif
+                animal.is_spayed_neutered == 0 %} No {% else %} Unknown {% endif
+                %}
+              </p>
+            </div>
 
-              <div>
-                  <h3>Dietary Needs</h3>
-                  <p>{{ animal.dietary_needs or 'No dietary information provided.' }}</p>
-              </div>
+            <div>
+              <h3>Dietary Needs</h3>
+              <p>
+                {{ animal.dietary_needs or 'No dietary information provided.' }}
+              </p>
+            </div>
 
-              <div>
-                  <h3>Behavioral Information</h3>
-                  <p>{{ animal.behavior or 'No behavioral information provided.' }}</p>
-              </div>
+            <div>
+              <h3>Behavioral Information</h3>
+              <p>
+                {{ animal.behavior or 'No behavioral information provided.' }}
+              </p>
+            </div>
 
-              {% if animal.special_care %}
-              <div>
-                  <h3>Special Care Requirements</h3>
-                  <p>{{ animal.special_care }}</p>
-              </div>
-              {% endif %}
+            {% if animal.special_care %}
+            <div>
+              <h3>Special Care Requirements</h3>
+              <p>{{ animal.special_care }}</p>
+            </div>
+            {% endif %}
           </section>
-
 
           <!-- Buttons -->
           <div class="animal-listing__actions">
@@ -153,32 +160,73 @@
             <button type="button" class="animal-listing__apply" disabled>
               Currently Unavailable
             </button>
-            {% endif %}
-
+            {% endif %} {% if current_user %}
             <button
               type="button"
               class="animal-listing__favorite"
-              aria-label="Add to favorites"
-              aria-pressed="false"
+              aria-label="{{ 'Remove from favorites' if is_favorite else 'Add to favorites' }}"
+              aria-pressed="{{ 'true' if is_favorite else 'false' }}"
+              data-animal-id="{{ animal.animal_id }}"
               onclick="toggleFavorite(this)"
             >
-              <i class="fa fa-heart-o" aria-hidden="true"></i>
+              <i
+                class="fa {{ 'fa-heart' if is_favorite else 'fa-heart-o' }}"
+                aria-hidden="true"
+              >
+              </i>
             </button>
+            {% endif %}
           </div>
         </div>
       </section>
     </main>
 
     <script>
-      // Changes the style of the favorite icon when pressed
-      function toggleFavorite(btn) {
-        const on = btn.classList.toggle("active");
-        btn.querySelector("i").className = on ? "fa fa-heart" : "fa fa-heart-o";
-        btn.setAttribute("aria-pressed", on);
-        btn.setAttribute(
-          "aria-label",
-          on ? "Remove from favorites" : "Add to favorites",
-        );
+      async function toggleFavorite(btn) {
+        const animalId = btn.dataset.animalId;
+        const icon = btn.querySelector("i");
+
+        // Prevent multiple requests while processing
+        if (btn.disabled) return;
+
+        btn.disabled = true;
+
+        try {
+          const response = await fetch("/toggle-favorite", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              animal_id: animalId,
+            }),
+          });
+
+          const result = await response.json();
+
+          if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to update favorites.");
+          }
+
+          // Update the icon only after the database operation succeeds
+          const isFavorite = result.action === "added";
+
+          btn.classList.toggle("active", isFavorite);
+
+          icon.className = isFavorite ? "fa fa-heart" : "fa fa-heart-o";
+
+          btn.setAttribute("aria-pressed", isFavorite);
+
+          btn.setAttribute(
+            "aria-label",
+            isFavorite ? "Remove from favorites" : "Add to favorites",
+          );
+        } catch (error) {
+          console.error("Favorite error:", error);
+          alert("Unable to update favorites. Please try again.");
+        } finally {
+          btn.disabled = false;
+        }
       }
     </script>
   </body>

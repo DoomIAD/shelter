@@ -39,19 +39,25 @@
         <!-- User Actions -->
         <div class="navbar__user-actions">
           {% if current_user %}
-            <a href="{{ url_for('account.index') }}" class="nav-link nav-link--login">
-                {{ current_user["first_name"] }}
-            </a>
+          <a
+            href="{{ url_for('account.index') }}"
+            class="nav-link nav-link--login"
+          >
+            {{ current_user["first_name"] }}
+          </a>
 
-            <a href="{{ url_for('auth.logout') }}" class="nav-link nav-link--login">
-                Log Out
-            </a>
+          <a
+            href="{{ url_for('auth.logout') }}"
+            class="nav-link nav-link--login"
+          >
+            Log Out
+          </a>
 
-            {% if current_user["role"] == "admin" %}
-                <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
-                    Administrator Account
-                </a>
-            {% endif %} {% else %}
+          {% if current_user["role"] == "admin" %}
+          <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+            Administrator Account
+          </a>
+          {% endif %} {% else %}
           <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login"
             >Log In</a
           >
@@ -84,6 +90,16 @@
       <!-- Filters -->
       <div class="fg2">
         <form class="side" id="flt" aria-label="Filters">
+          <!-- Favorites -->
+          {% if logged_in %}
+          <fieldset>
+            <legend>Favorites</legend>
+            <label class="c">
+              <input type="checkbox" id="favorites-only" name="favorites" />
+              Favorites
+            </label>
+          </fieldset>
+          {% endif %}
           <!-- Animal Type -->
           <fieldset>
             <legend>Type</legend>
@@ -151,6 +167,10 @@
 
       // REAL data taken from our table
       const P = {{ animals | tojson }};
+      // Animal IDs favorited by the currently logged-in user
+      const FAVORITES = new Set(
+          {{ favorites | tojson }}.map(Number)
+      );
 
       let chips = []; // [label, input element] for each active filter
 
@@ -177,18 +197,19 @@
 
       // Read the current filters from the form
       function state() {
-        const s = {
-          min: $("#mn").value !== "" ? Number($("#mn").value) * 12 : 0,
-          max: $("#mx").value !== "" ? Number($("#mx").value) * 12 : Infinity,
-          sort: $("#sort").value,
-          search: $("#search").value.trim().toLowerCase(),
-        };
+          const s = {
+              min: $("#mn").value !== "" ? Number($("#mn").value) * 12 : 0,
+              max: $("#mx").value !== "" ? Number($("#mx").value) * 12 : Infinity,
+              sort: $("#sort").value,
+              search: $("#search").value.trim().toLowerCase(),
+              favoritesOnly: $("#favorites-only")?.checked ?? false
+          };
 
-        FACETS.forEach(
-          (f) => (s[f] = $$(`[name=${f}]:checked`).map((i) => i.value)),
-        );
+          FACETS.forEach(
+              (f) => (s[f] = $$(`[name=${f}]:checked`).map((i) => i.value)),
+          );
 
-        return s;
+          return s;
       }
 
       // ==========================================================================================
@@ -201,15 +222,19 @@
         // Filters out items provided by filters FACETS
         // Filters out things in the search bar (name, breed, type)
         const list = P.filter(
-          (p) =>
-            p.status === "available" &&
-            FACETS.every((f) => !s[f].length || s[f].includes(p[f])) &&
-            p.age_months >= s.min &&
-            p.age_months <= s.max &&
-            (!s.search ||
-              p.name.toLowerCase().includes(s.search) ||
-              p.breed.toLowerCase().includes(s.search) ||
-              p.type.toLowerCase().includes(s.search)),
+            (p) =>
+                p.status === "available" &&
+                FACETS.every((f) => !s[f].length || s[f].includes(p[f])) &&
+                p.age_months >= s.min &&
+                p.age_months <= s.max &&
+
+                // Only show favorited animals when selected
+                (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
+
+                (!s.search ||
+                    p.name.toLowerCase().includes(s.search) ||
+                    p.breed.toLowerCase().includes(s.search) ||
+                    p.type.toLowerCase().includes(s.search)),
         ).sort(SORTS[s.sort]);
 
         // Shows out of how many available animals you are being shown
@@ -218,12 +243,16 @@
 
         // applied filter chips (the things above the results)
         chips = [
-          ...FACETS.flatMap((f) =>
-            $$(`[name=${f}]:checked`).map((i) => [i.value, i]),
-          ),
-          s.min && ["Age " + s.min + "+", $("#mn")],
-          s.max !== Infinity && ["Age up to " + s.max + " months", $("#mx")],
-        ].filter(Boolean);
+              ...FACETS.flatMap((f) =>
+                  $$(`[name=${f}]:checked`).map((i) => [i.value, i]),
+              ),
+
+              s.favoritesOnly && ["Favorites", $("#favorites-only")],
+
+              s.min && ["Age " + s.min + "+", $("#mn")],
+
+              s.max !== Infinity && ["Age up to " + s.max + " months", $("#mx")],
+          ].filter(Boolean);
 
         $("#chips").innerHTML =
           chips
