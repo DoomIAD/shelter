@@ -65,8 +65,8 @@ def register():
         phone = request.form.get("phone", "").strip()
 
         if not first_name or not last_name or not email or len(password) < 8:
-            flash("Please complete all required fields. Passwords must be at least 8 characters.")
-            return render_template("register.html")
+            flash("Please complete all required fields. Passwords must be at least 8 characters.", "error")
+            return render_template("index.html", active_tab="signup")
 
         # Check whether the email is already registered
         conn = get_db()
@@ -77,8 +77,8 @@ def register():
             ).fetchone()
 
             if existing_user:
-                flash("An account with that email already exists.")
-                return render_template("register.html")
+                flash("An account with that email already exists.", "error")
+                return render_template("index.html", active_tab="signup")
 
             # Find the regular user role
             role = conn.execute(
@@ -87,8 +87,8 @@ def register():
             ).fetchone()
 
             if role is None:
-                flash("Registration is currently unavailable.")
-                return render_template("register.html")
+                flash("Registration is currently unavailable.", "error")
+                return render_template("index.html", active_tab="signup")
 
             # Hash the password before storing it
             password_hash = generate_password_hash(password)
@@ -118,10 +118,11 @@ def register():
             session.clear()
             session["user_id"] = cursor.lastrowid
 
-            flash("Your account was created successfully.")
+            flash("Your account was created successfully.", "success")
             return redirect(url_for("home"))
 
         finally:
             conn.close()
 
-    return render_template("register.html")
+    # GET request: show the Register tab
+    return render_template("index.html", active_tab="signup")

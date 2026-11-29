@@ -1,36 +1,591 @@
 <!-- Evan Stone and David Adams -->
-
-<!DOCTYPE html>
+{# Which tab is showing. The auth.register route opens the Register tab;
+anything else opens Login. A route can also force it with
+render_template('index.html', active_tab='signup'). #} {% set active_tab =
+active_tab|default('signup' if request.endpoint == 'auth.register' else 'login')
+%}
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Shelter Website - Login</title>
-        <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    </head>
-    <body>
-        <h1>Shelter Website Login</h1>
-        <p>Please log in to access your account.</p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      Shelter Website - {{ 'Register' if active_tab == 'signup' else 'Login' }}
+    </title>
 
-        {% with messages = get_flashed_messages() %}
-            {% for message in messages %}
-                <p>{{ message }}</p>
-            {% endfor %}
-        {% endwith %}
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/login_style.css') }}"
+    />
+    <style>
+      /* Flashed server messages (move into style.css if you prefer) */
+      .cl-login10__flash {
+        margin: 0 0 12px;
+        padding: 10px 14px;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        line-height: 1.4;
+        background: #f4f4f5;
+        color: #18181b;
+        border: 1px solid #e4e4e7;
+      }
+      .cl-login10__flash--error,
+      .cl-login10__flash--danger {
+        background: #fff1f2;
+        color: #9f1239;
+        border-color: #fecdd3;
+      }
+      .cl-login10__flash--success {
+        background: #f0fdf4;
+        color: #166534;
+        border-color: #bbf7d0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="cl-login10-demo">
+      <section class="cl-login10" aria-label="Shelter account">
+        <header class="cl-login10__head">
+          <span class="cl-login10__logo" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32">
+              <circle cx="16" cy="16" r="16" fill="#18181b" />
+              <path
+                d="M10 16a6 6 0 1 1 6 6"
+                fill="none"
+                stroke="#c4b5fd"
+                stroke-width="3.2"
+                stroke-linecap="round"
+              />
+              <circle cx="16" cy="22" r="2.4" fill="#fda4af" />
+            </svg>
+          </span>
+          <p class="cl-login10__brand">Shelter Website</p>
+          <p class="cl-login10__tagline">
+            Log in or register to access shelter features.
+          </p>
+        </header>
 
-        <form method="POST" action="{{ url_for('auth.login') }}">
-            <div>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email" required>
-            </div>
+        {% with messages = get_flashed_messages(with_categories=true) %} {% if
+        messages %}
+        <div role="alert">
+          {% for category, message in messages %}
+          <p class="cl-login10__flash cl-login10__flash--{{ category }}">
+            {{ message }}
+          </p>
+          {% endfor %}
+        </div>
+        {% endif %} {% endwith %}
 
-            <div>
-                <label for="password">Password</label>
-                <input type="password" id="password" name="password" required>
-            </div>
+        <div
+          class="cl-login10__tabs{% if active_tab == 'signup' %} is-second{% endif %}"
+          role="tablist"
+          aria-label="Log in or register"
+          data-tablist
+        >
+          <span class="cl-login10__thumb" aria-hidden="true"></span>
+          <button
+            class="cl-login10__tab"
+            type="button"
+            role="tab"
+            id="cl-login10-tab-login"
+            aria-controls="cl-login10-panel-login"
+            aria-selected="{{ 'true' if active_tab == 'login' else 'false' }}"
+            {%
+            if
+            active_tab
+            !="login"
+            %}tabindex="-1"
+            {%
+            endif
+            %}
+          >
+            Log in
+          </button>
+          <button
+            class="cl-login10__tab"
+            type="button"
+            role="tab"
+            id="cl-login10-tab-signup"
+            aria-controls="cl-login10-panel-signup"
+            aria-selected="{{ 'true' if active_tab == 'signup' else 'false' }}"
+            {%
+            if
+            active_tab
+            !="signup"
+            %}tabindex="-1"
+            {%
+            endif
+            %}
+          >
+            Register
+          </button>
+        </div>
 
-            <button type="submit">Log In</button>
-        </form>
+        <div class="cl-login10__panels">
+          <!-- ============ LOGIN ============ -->
+          <div
+            class="cl-login10__panel"
+            role="tabpanel"
+            id="cl-login10-panel-login"
+            aria-labelledby="cl-login10-tab-login"
+            tabindex="0"
+            {%
+            if
+            active_tab
+            !="login"
+            %}hidden{%
+            endif
+            %}
+          >
+            <form
+              class="cl-login10__form"
+              data-form="login"
+              method="POST"
+              action="{{ url_for('auth.login') }}"
+              novalidate
+            >
+              <h1 class="cl-login10__title">Welcome back</h1>
+              <p class="cl-login10__sub">
+                Please log in to access your account.
+              </p>
 
-        <p>Don't have an account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
-    </body>
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-l-email"
+                  >Email</label
+                >
+                <input
+                  class="cl-login10__input"
+                  id="cl-login10-l-email"
+                  name="email"
+                  type="email"
+                  autocomplete="username"
+                  value="{{ request.form.get('email', '') if active_tab == 'login' }}"
+                  required
+                  data-msg="Enter your email."
+                  aria-describedby="cl-login10-l-email-err"
+                />
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-l-email-err"
+                  data-error
+                ></p>
+              </div>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-l-pw"
+                  >Password</label
+                >
+                <div class="cl-login10__pw">
+                  <input
+                    class="cl-login10__input"
+                    id="cl-login10-l-pw"
+                    name="password"
+                    type="password"
+                    autocomplete="current-password"
+                    required
+                    data-msg="Enter your password."
+                    aria-describedby="cl-login10-l-pw-err"
+                  />
+                  <button
+                    class="cl-login10__eye"
+                    type="button"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    aria-controls="cl-login10-l-pw"
+                    data-pw-toggle
+                  >
+                    <svg
+                      class="cl-login10__eye-on"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg
+                      class="cl-login10__eye-off"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-l-pw-err"
+                  data-error
+                ></p>
+              </div>
+
+              <button class="cl-login10__submit" type="submit">Log In</button>
+              <p class="cl-login10__swap">
+                Don't have an account?
+                <button
+                  class="cl-login10__swap-btn"
+                  type="button"
+                  data-go="signup"
+                >
+                  Register here
+                </button>
+              </p>
+            </form>
+          </div>
+
+          <!-- ============ REGISTER ============ -->
+          <div
+            class="cl-login10__panel"
+            role="tabpanel"
+            id="cl-login10-panel-signup"
+            aria-labelledby="cl-login10-tab-signup"
+            tabindex="0"
+            {%
+            if
+            active_tab
+            !="signup"
+            %}hidden{%
+            endif
+            %}
+          >
+            <form
+              class="cl-login10__form"
+              data-form="signup"
+              method="POST"
+              action="{{ url_for('auth.register') }}"
+              novalidate
+            >
+              <h2 class="cl-login10__title">Create an Account</h2>
+              <p class="cl-login10__sub">
+                Register to access shelter features.
+              </p>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-s-first"
+                  >First Name</label
+                >
+                <input
+                  class="cl-login10__input"
+                  id="cl-login10-s-first"
+                  name="first_name"
+                  type="text"
+                  autocomplete="given-name"
+                  value="{{ request.form.get('first_name', '') if active_tab == 'signup' }}"
+                  required
+                  data-msg="Enter your first name."
+                  aria-describedby="cl-login10-s-first-err"
+                />
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-s-first-err"
+                  data-error
+                ></p>
+              </div>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-s-last"
+                  >Last Name</label
+                >
+                <input
+                  class="cl-login10__input"
+                  id="cl-login10-s-last"
+                  name="last_name"
+                  type="text"
+                  autocomplete="family-name"
+                  value="{{ request.form.get('last_name', '') if active_tab == 'signup' }}"
+                  required
+                  data-msg="Enter your last name."
+                  aria-describedby="cl-login10-s-last-err"
+                />
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-s-last-err"
+                  data-error
+                ></p>
+              </div>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-s-email"
+                  >Email</label
+                >
+                <input
+                  class="cl-login10__input"
+                  id="cl-login10-s-email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  value="{{ request.form.get('email', '') if active_tab == 'signup' }}"
+                  required
+                  data-msg="Enter your email."
+                  aria-describedby="cl-login10-s-email-err"
+                />
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-s-email-err"
+                  data-error
+                ></p>
+              </div>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-s-pw"
+                  >Password</label
+                >
+                <div class="cl-login10__pw">
+                  <input
+                    class="cl-login10__input"
+                    id="cl-login10-s-pw"
+                    name="password"
+                    type="password"
+                    autocomplete="new-password"
+                    required
+                    minlength="8"
+                    data-msg="Create a password."
+                    aria-describedby="cl-login10-s-pw-hint cl-login10-s-pw-err"
+                  />
+                  <button
+                    class="cl-login10__eye"
+                    type="button"
+                    aria-label="Show password"
+                    aria-pressed="false"
+                    aria-controls="cl-login10-s-pw"
+                    data-pw-toggle
+                  >
+                    <svg
+                      class="cl-login10__eye-on"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"
+                      />
+                      <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <svg
+                      class="cl-login10__eye-off"
+                      viewBox="0 0 24 24"
+                      width="20"
+                      height="20"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 3l18 18M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.9 8.3 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"
+                      />
+                    </svg>
+                  </button>
+                </div>
+                <p class="cl-login10__hint" id="cl-login10-s-pw-hint">
+                  At least 8 characters.
+                </p>
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-s-pw-err"
+                  data-error
+                ></p>
+              </div>
+
+              <div class="cl-login10__field" data-field>
+                <label class="cl-login10__label" for="cl-login10-s-phone"
+                  >Phone Number (optional)</label
+                >
+                <input
+                  class="cl-login10__input"
+                  id="cl-login10-s-phone"
+                  name="phone"
+                  type="tel"
+                  autocomplete="tel"
+                  value="{{ request.form.get('phone', '') if active_tab == 'signup' }}"
+                  aria-describedby="cl-login10-s-phone-err"
+                />
+                <p
+                  class="cl-login10__error"
+                  id="cl-login10-s-phone-err"
+                  data-error
+                ></p>
+              </div>
+
+              <button class="cl-login10__submit" type="submit">Register</button>
+              <p class="cl-login10__swap">
+                Already have an account?
+                <button
+                  class="cl-login10__swap-btn"
+                  type="button"
+                  data-go="login"
+                >
+                  Log in
+                </button>
+              </p>
+            </form>
+          </div>
+        </div>
+
+        <div
+          class="cl-login10__vh"
+          role="status"
+          aria-live="polite"
+          data-live
+        ></div>
+      </section>
+    </main>
+    <script>
+      (() => {
+        "use strict";
+
+        const root = document.querySelector(".cl-login10");
+        if (!root) return;
+        const tablist = root.querySelector("[data-tablist]");
+        const tabs = Array.from(root.querySelectorAll('[role="tab"]'));
+        const panels = tabs.map((t) =>
+          document.getElementById(t.getAttribute("aria-controls")),
+        );
+        const live = root.querySelector("[data-live]");
+        if (tabs.length !== 2 || panels.some((p) => !p)) return;
+
+        /* ---------- Tabs ---------- */
+        const select = (i, focus) => {
+          const from = tabs.findIndex(
+            (t) => t.getAttribute("aria-selected") === "true",
+          );
+          tabs.forEach((t, k) => {
+            const on = k === i;
+            t.setAttribute("aria-selected", String(on));
+            t.tabIndex = on ? 0 : -1;
+            panels[k].hidden = !on;
+            panels[k].classList.remove("is-from-right", "is-from-left");
+          });
+          if (from !== i && from !== -1)
+            panels[i].classList.add(
+              i > from ? "is-from-right" : "is-from-left",
+            );
+          tablist.classList.toggle("is-second", i === 1);
+          live.textContent = "";
+          if (focus) tabs[i].focus();
+        };
+        tabs.forEach((tab, i) => {
+          tab.addEventListener("click", () => select(i, false));
+          tab.addEventListener("keydown", (e) => {
+            const map = {
+              ArrowRight: (i + 1) % 2,
+              ArrowLeft: (i + 1) % 2,
+              Home: 0,
+              End: 1,
+            };
+            if (!(e.key in map)) return;
+            e.preventDefault();
+            select(map[e.key], true);
+          });
+        });
+        root.querySelectorAll("[data-go]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const i = btn.dataset.go === "signup" ? 1 : 0;
+            select(i, false);
+            panels[i].querySelector("input").focus();
+          });
+        });
+
+        /* ---------- Client-side validation ---------- */
+        const messageFor = (el) => {
+          const val = el.value.trim();
+          if (el.required && !val)
+            return el.dataset.msg || "This field is required.";
+          if (!val) return ""; // optional and empty
+          if (el.validity.typeMismatch)
+            return "Enter an email like name@example.com.";
+          if (el.minLength > 0 && el.value.length < el.minLength)
+            return `Use at least ${el.minLength} characters.`;
+          if (el.validity.patternMismatch)
+            return el.dataset.pattern || "Check the format.";
+          return "";
+        };
+        const check = (field) => {
+          const el = field.querySelector("input");
+          const msg = messageFor(el);
+          field.querySelector("[data-error]").textContent = msg;
+          field.classList.toggle("is-error", !!msg);
+          if (msg) el.setAttribute("aria-invalid", "true");
+          else el.removeAttribute("aria-invalid");
+          return !msg;
+        };
+
+        root.querySelectorAll("[data-form]").forEach((form) => {
+          const fields = Array.from(form.querySelectorAll("[data-field]"));
+          fields.forEach((field) => {
+            field.addEventListener("focusout", (e) => {
+              const el = field.querySelector("input");
+              if (
+                field.contains(e.relatedTarget) ||
+                (e.relatedTarget && e.relatedTarget.matches("button")) ||
+                !el.value
+              )
+                return;
+              field.dataset.touched = "1";
+              check(field);
+            });
+            field.addEventListener("input", () => {
+              if (field.dataset.touched) check(field);
+            });
+          });
+
+          // Block submission only if validation fails; otherwise the form
+          // POSTs to Flask (auth.login / auth.register) as normal.
+          form.addEventListener("submit", (e) => {
+            fields.forEach((f) => {
+              f.dataset.touched = "1";
+            });
+            const bad = fields.filter((f) => !check(f));
+            if (bad.length) {
+              e.preventDefault();
+              live.textContent =
+                bad.length === 1
+                  ? "One field needs attention."
+                  : `${bad.length} fields need attention.`;
+              bad[0].querySelector("input").focus();
+              return;
+            }
+            live.textContent = "";
+          });
+        });
+
+        /* ---------- Show / hide password ---------- */
+        root.querySelectorAll("[data-pw-toggle]").forEach((btn) => {
+          const input = document.getElementById(
+            btn.getAttribute("aria-controls"),
+          );
+          btn.addEventListener("click", () => {
+            const show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.setAttribute("aria-pressed", String(show));
+          });
+        });
+      })();
+    </script>
+  </body>
 </html>
