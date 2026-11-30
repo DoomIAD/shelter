@@ -1,6 +1,4 @@
-# Ignore secrets
-secrets.py
-settings.py
+
 
 # Environment variables
 .env
