@@ -1,0 +1,67 @@
+<header class="navbar">
+  <div class="navbar__container">
+    <h2>Animal Shelter</h2>
+
+    <!-- Main Navigation -->
+    <nav class="navbar__main-nav">
+      <ul class="nav-list">
+        <li>
+          <a
+            href="/"
+            class="nav-link {% if request.path == '/' %}active{% endif %}"
+          >
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="/volunteer"
+            class="nav-link {% if request.path == '/volunteer' %}active{% endif %}"
+          >
+            Volunteer
+          </a>
+        </li>
+
+        <li>
+          <a
+            href="/contact"
+            class="nav-link {% if request.endpoint == 'contact.index' %}active{% endif %}"
+          >
+            Contact Us
+          </a>
+        </li>
+
+        {% if current_user and current_user["role"] == "admin" %}
+        <li>
+          <a
+            href="{{ url_for('admin.dashboard') }}"
+            class="nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}"
+          >
+            Administrator Portal
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+
+    <!-- User Actions -->
+    <div class="navbar__user-actions">
+      {% if current_user %}
+      <a
+        href="{{ url_for('account.index') }}"
+        class="nav-link nav-link--login {% if request.endpoint == 'account.index' %}active{% endif %}"
+      >
+        {{ current_user["first_name"] }}
+      </a>
+      {% else %}
+      <a
+        href="{{ url_for('auth.login') }}"
+        class="nav-link nav-link--login {% if request.endpoint == 'auth.login' %}active{% endif %}"
+      >
+        Log In
+      </a>
+      {% endif %}
+    </div>
+  </div>
+</header>

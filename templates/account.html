@@ -4,6 +4,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>My Account - Shelter</title>
     <link
       rel="stylesheet"
@@ -13,164 +14,158 @@
   <body>
     <!-- Navigation Bar -->
     <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
-    <header class="navbar">
-      <div class="navbar__container">
-        <h2>Animal Shelter</h2>
+    {% include 'reusable/navbar.html' %}
 
-        <!-- Main Navigation -->
-        <nav class="navbar__main-nav">
-          <ul class="nav-list">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="volunteer" class="nav-link">Volunteer</a></li>
-            <li><a href="contact" class="nav-link">Contact Us</a></li>
+    <div class="account-layout">
+      <!-- Account Sidebar -->
+      <aside class="account-sidebar">
+        <nav aria-label="Account sections">
+          <ul class="account-sidebar__list">
+            <li>
+              <a
+                href="{{ url_for('account.index') }}"
+                class="account-sidebar__link"
+                aria-current="page"
+              >
+                Account details
+              </a>
+            </li>
+            <li>
+              <a href="/account/adoption" class="account-sidebar__link">
+                Adoption application
+              </a>
+            </li>
+            <li>
+              <a href="/account/volunteer" class="account-sidebar__link">
+                Volunteer application
+              </a>
+            </li>
           </ul>
         </nav>
+      </aside>
 
-        <!-- User Actions -->
-        <div class="navbar__user-actions">
-          {% if current_user %}
-          <a
-            href="{{ url_for('account.index') }}"
-            class="nav-link nav-link--login"
-          >
-            {{ current_user["first_name"] }}
-          </a>
-
-          <a
-            href="{{ url_for('auth.logout') }}"
-            class="nav-link nav-link--login"
-          >
-            Log Out
-          </a>
-
-          {% if current_user["role"] == "admin" %}
-          <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
-            Administrator Account
-          </a>
-          {% endif %} {% else %}
-          <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login"
-            >Log In</a
-          >
-          <a
-            href="{{ url_for('auth.register') }}"
-            class="nav-link nav-link--cta"
-            >Sign Up</a
-          >
-          {% endif %}
+      <main class="account-page">
+        <div class="account-page__header">
+          <h1>My Account</h1>
+          <p>Manage your account information.</p>
         </div>
-      </div>
-    </header>
 
-    <main class="account-page">
-      <div class="account-page__header">
-        <h1>My Account</h1>
-        <p>Manage your account information.</p>
-      </div>
+        <section class="account-section">
+          <h2>Personal Information</h2>
 
-      <section class="account-section">
-        <h2>Personal Information</h2>
+          <form method="POST" action="{{ url_for('account.update') }}">
+            <div class="account-form__field">
+              <label for="first_name">First Name</label>
+              <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                value="{{ user['first_name'] }}"
+                required
+              />
+            </div>
 
-        <form method="POST" action="{{ url_for('account.update') }}">
-          <div class="account-form__field">
-            <label for="first_name">First Name</label>
-            <input
-              type="text"
-              id="first_name"
-              name="first_name"
-              value="{{ user['first_name'] }}"
-              required
-            />
+            <div class="account-form__field">
+              <label for="last_name">Last Name</label>
+              <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                value="{{ user['last_name'] }}"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ user['email'] }}"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ user['phone'] or '' }}"
+              />
+            </div>
+
+            <button type="submit">Save Changes</button>
+          </form>
+        </section>
+
+        <section class="account-section">
+          <h2>Account Information</h2>
+
+          <p>
+            <strong>Account ID:</strong>
+            {{ user['user_id'] }}
+          </p>
+
+          <p>
+            <strong>Member Since:</strong>
+            {{ user['created_at'] }}
+          </p>
+        </section>
+
+        <section class="account-section">
+          <h2>Change Password</h2>
+
+          <form method="POST" action="{{ url_for('account.change_password') }}">
+            <div class="account-form__field">
+              <label for="current_password">Current Password</label>
+              <input
+                type="password"
+                id="current_password"
+                name="current_password"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="new_password">New Password</label>
+              <input
+                type="password"
+                id="new_password"
+                name="new_password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="confirm_password">Confirm New Password</label>
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <button type="submit">Change Password</button>
+          </form>
+        </section>
+        <section>
+          <!-- Logout -->
+          <div class="account-sidebar__logout">
+            <a
+              href="{{ url_for('auth.logout') }}"
+              class="account-sidebar__link"
+            >
+              Log Out
+            </a>
           </div>
-
-          <div class="account-form__field">
-            <label for="last_name">Last Name</label>
-            <input
-              type="text"
-              id="last_name"
-              name="last_name"
-              value="{{ user['last_name'] }}"
-              required
-            />
-          </div>
-
-          <div class="account-form__field">
-            <label for="email">Email Address</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              value="{{ user['email'] }}"
-              required
-            />
-          </div>
-
-          <div class="account-form__field">
-            <label for="phone">Phone Number</label>
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value="{{ user['phone'] or '' }}"
-            />
-          </div>
-
-          <button type="submit">Save Changes</button>
-        </form>
-      </section>
-
-      <section class="account-section">
-        <h2>Account Information</h2>
-
-        <p>
-          <strong>Account ID:</strong>
-          {{ user['user_id'] }}
-        </p>
-
-        <p>
-          <strong>Member Since:</strong>
-          {{ user['created_at'] }}
-        </p>
-      </section>
-
-      <section class="account-section">
-        <h2>Change Password</h2>
-
-        <form method="POST" action="{{ url_for('account.change_password') }}">
-          <div class="account-form__field">
-            <label for="current_password">Current Password</label>
-            <input
-              type="password"
-              id="current_password"
-              name="current_password"
-              required
-            />
-          </div>
-
-          <div class="account-form__field">
-            <label for="new_password">New Password</label>
-            <input
-              type="password"
-              id="new_password"
-              name="new_password"
-              minlength="8"
-              required
-            />
-          </div>
-
-          <div class="account-form__field">
-            <label for="confirm_password">Confirm New Password</label>
-            <input
-              type="password"
-              id="confirm_password"
-              name="confirm_password"
-              minlength="8"
-              required
-            />
-          </div>
-
-          <button type="submit">Change Password</button>
-        </form>
-      </section>
-    </main>
+        </section>
+      </main>
+    </div>
   </body>
 </html>

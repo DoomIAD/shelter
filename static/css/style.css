@@ -993,3 +993,179 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.opportunity-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.opportunity-actions form {
+  margin: 0;
+}
+
+.opportunity-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 7px 11px;
+  border: 1px solid #dce4de;
+  border-radius: 6px;
+  background-color: #f7f9f7;
+  color: #344e41;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.opportunity-action--edit:hover {
+  background-color: #eaf1ec;
+  border-color: #b9cbbd;
+  color: #344e41;
+}
+
+.opportunity-action--delete i {
+  color: #a34b4b;
+}
+
+.opportunity-action--delete:hover {
+  background-color: #f8eeee;
+  border-color: #e5caca;
+  color: #963f3f;
+}
+
+.opportunity-action--delete:hover i {
+  color: #963f3f;
+}
+
+.opportunity-action:focus-visible {
+  outline: 2px solid #52796f;
+  outline-offset: 2px;
+}
+
+.opportunity-action i {
+  font-size: 12px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  max-width: 68rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+/* Let the layout control the width of the existing <main> */
+.account-layout .account-page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+/* A scroll-hiding overflow on html/body (common in site CSS) stops
+         position: sticky from working. "clip" hides overflow without
+         turning the page into a scroll container. */
+html,
+body {
+  overflow-x: clip;
+  overflow-y: visible;
+}
+
+.account-sidebar {
+  position: sticky;
+  top: 5rem; /* gap from the top of the window while scrolling */
+  align-self: start;
+}
+
+.account-sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.5rem;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 1rem;
+}
+
+.account-sidebar__link {
+  display: block;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.65rem;
+  color: #334155;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.account-sidebar__link:hover {
+  background: #f1f5f9;
+}
+
+.account-sidebar__link:focus-visible {
+  outline: 3px solid rgba(87, 80, 241, 0.35);
+  outline-offset: 2px;
+}
+
+.account-sidebar__link[aria-current="page"] {
+  background: #5750f1;
+  color: #fff;
+}
+
+/* Phones and small tablets: nav becomes a row above the content */
+@media (max-width: 760px) {
+  .account-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .account-sidebar {
+    position: static;
+  }
+
+  .account-sidebar__list {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .account-sidebar__link {
+    white-space: nowrap;
+  }
+}
+
+.nav-link.active {
+  color: #ffffff;
+  background-color: #2563eb;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.account-sidebar__logout {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 1px solid #ddd;
+}
+
+.account-sidebar__logout a {
+  color: #dc2626;
+}
+
+.account-sidebar__logout a:hover {
+  background-color: #fee2e2;
+}

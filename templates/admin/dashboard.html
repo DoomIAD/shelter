@@ -25,40 +25,7 @@
 
 <body>
     <!-- Public Website Navigation -->
-    <header class="navbar">
-        <div class="navbar__container">
-            <h2 class="navbar_brand">Animal Shelter</h2>
-
-            <nav class="navbar__main-nav">
-                <ul class="nav-list">
-                    <li>
-                        <a href="{{ url_for('home') }}" class="nav-link">Home</a>
-                    </li>
-                    <li>
-                        <a href="#" class="nav-link">Volunteer</a>
-                    </li>
-                    <li>
-                        <a href="#" class="nav-link">Contact Us</a>
-                    </li>
-                </ul>
-            </nav>
-
-            <div class="navbar__user-actions">
-                {% if current_user %}
-                    <a href="{{ url_for('account.index') }}">
-                        <span class="nav-link">
-                            {{ current_user["first_name"] }}
-                        </span>
-                    </a>
-                    
-
-                    {% if current_user["role"] == "admin" %}
-                        <span>Administrator</span>
-                    {% endif %}
-                {% endif %}
-            </div>
-        </div>
-    </header>
+    {% include 'reusable/navbar.html' %}
 
     <!-- Admin Dashboard -->
     <main class="admin-dashboard">
@@ -129,12 +96,6 @@
                 </a>
 
             </div>
-        </section>
-
-        <section class="admin-dashboard__footer">
-            <a href="{{ url_for('home') }}">
-                <i class="fa fa-arrow-left"></i> Return to Website
-            </a>
         </section>
 
     </main>

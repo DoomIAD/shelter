@@ -1,52 +1,134 @@
 <!-- Evan Stone and David Adams -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Contact Messages</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-<body>
-    <main class="admin-page">
-        <h1>Contact Messages</h1>
+    <title>Contact Messages | Animal Shelter</title>
 
-        <a href="{{ url_for('admin.dashboard') }}">Back to Dashboard</a>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Public Website Navigation -->
+    {% include 'reusable/navbar.html' %}
+
+    <main class="admin-dashboard">
+      <!-- Page Header -->
+      <section class="admin-dashboard__header">
+        <div>
+          <p class="admin-dashboard__eyebrow">
+            Administration / Contact Messages
+          </p>
+
+          <h1>Contact Messages</h1>
+
+          <p>
+            View and manage messages submitted by visitors through the shelter
+            contact form.
+          </p>
+        </div>
+
+        <a
+          href="{{ url_for('admin.dashboard') }}"
+          class="admin-dashboard__logout"
+        >
+          <i class="fa fa-arrow-left"></i>
+          Dashboard
+        </a>
+      </section>
+
+      <!-- Messages Section -->
+      <section class="admin-dashboard__section">
+        <div class="animal-management__toolbar">
+          <h2>Submitted Messages</h2>
+
+          <span class="animal-management__count">
+            {{ messages|length }} Messages
+          </span>
+        </div>
 
         {% if messages %}
-            <div class="animal-table-wrapper">
-                <table class="animal-table">
-                    <thead>
-                        <tr>
-                            <th>Sender</th>
-                            <th>Email</th>
-                            <th>Subject</th>
-                            <th>Submitted</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
 
-                    <tbody>
-                        {% for message in messages %}
-                            <tr>
-                                <td>
-                                    <a href="{{ url_for('admin_messages.detail', message_id=message.message_id) }}">
-                                        {{ message.name }}
-                                    </a>
-                                </td>
-                                <td>{{ message.email }}</td>
-                                <td>{{ message.subject }}</td>
-                                <td>{{ message.submitted_at }}</td>
-                                <td>{{ message.status }}</td>
-                            </tr>
-                        {% endfor %}
-                    </tbody>
-                </table>
-            </div>
+        <div class="animal-table-wrapper">
+          <table class="animal-table">
+            <thead>
+              <tr>
+                <th>Sender</th>
+                <th>Email</th>
+                <th>Subject</th>
+                <th>Submitted</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for message in messages %}
+
+              <tr
+                class="application-row"
+                onclick="window.location.href='{{ url_for(
+                                        'admin_messages.detail',
+                                        message_id=message.message_id
+                                    ) }}'"
+                tabindex="0"
+                role="link"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.click();
+                  }
+                "
+                aria-label="View contact message from {{ message.name }}"
+              >
+                <td>
+                  <strong> {{ message.name }} </strong>
+                </td>
+
+                <td>{{ message.email }}</td>
+
+                <td>{{ message.subject }}</td>
+
+                <td>{{ message.submitted_at }}</td>
+
+                <td>
+                  <span class="animal-status">
+                    {{ message.status|capitalize }}
+                  </span>
+                </td>
+              </tr>
+
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
         {% else %}
-            <p>There are currently no contact messages.</p>
+
+        <p class="animal-management__empty">
+          There are currently no contact messages.
+        </p>
+
         {% endif %}
+      </section>
     </main>
-</body>
+  </body>
 </html>

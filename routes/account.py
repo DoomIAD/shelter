@@ -150,3 +150,102 @@ def change_password():
         conn.close()
 
     return redirect(url_for("account.index"))
+
+def get_account_user(user_id):
+    conn = get_db()
+
+    try:
+        user = conn.execute(
+            """
+            SELECT user_id, first_name, last_name, email,
+                   phone, created_at
+            FROM Users
+            WHERE user_id = ?
+            """,
+            (user_id,)
+        ).fetchone()
+
+        return user
+
+    finally:
+        conn.close()
+
+@account.route("/account/adoption")
+def adoption():
+    current_user = get_current_user()
+
+    if current_user is None:
+        flash("Please log in to view your adoption applications.")
+        return redirect(url_for("auth.login"))
+
+    conn = get_db()
+
+    try:
+        applications = conn.execute(
+            """
+            SELECT
+                AdoptionApplications.*,
+                Animals.name AS animal_name
+            FROM AdoptionApplications
+            JOIN Animals
+                ON AdoptionApplications.animal_id = Animals.animal_id
+            WHERE AdoptionApplications.user_id = ?
+            ORDER BY AdoptionApplications.submitted_at DESC
+            """,
+            (current_user["user_id"],)
+        ).fetchall()
+
+    finally:
+        conn.close()
+
+    user = get_account_user(current_user["user_id"])
+
+    return render_template(
+        "account_adoption.html",
+        user=user,
+        current_user=current_user,
+        applications=applications
+    )
+
+@account.route("/account/volunteer")
+def volunteer():
+    current_user = get_current_user()
+
+    if current_user is None:
+        flash("Please log in to view your volunteer applications.")
+        return redirect(url_for("auth.login"))
+
+    conn = get_db()
+
+    try:
+        applications = conn.execute(
+            """
+            SELECT
+                VolunteerApplications.*,
+                VolunteerOpportunities.title AS opportunity_title,
+                VolunteerShifts.shift_date,
+                VolunteerShifts.time_start,
+                VolunteerShifts.time_end
+            FROM VolunteerApplications
+            JOIN VolunteerShifts
+                ON VolunteerApplications.shift_id = VolunteerShifts.shift_id
+            JOIN VolunteerOpportunities
+                ON VolunteerShifts.opportunity_id =
+                   VolunteerOpportunities.opportunity_id
+            WHERE VolunteerApplications.user_id = ?
+            ORDER BY VolunteerApplications.submitted_at DESC
+            """,
+            (current_user["user_id"],)
+        ).fetchall()
+
+    finally:
+        conn.close()
+
+    user = get_account_user(current_user["user_id"])
+
+    return render_template(
+        "account_volunteer.html",
+        user=user,
+        current_user=current_user,
+        applications=applications
+    )

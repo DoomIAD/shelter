@@ -1,0 +1,93 @@
+<!-- Evan Stone and David Adams -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Account - Shelter</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
+
+    {% include 'reusable/navbar.html' %}
+
+    <div class="account-layout">
+      <!-- Account Sidebar -->
+      <aside class="account-sidebar">
+        <nav aria-label="Account sections">
+          <ul class="account-sidebar__list">
+            <li>
+              <a
+                href="{{ url_for('account.index') }}"
+                class="account-sidebar__link"
+              >
+                Account details
+              </a>
+            </li>
+            <li>
+              <a
+                href="/account/adoption"
+                class="account-sidebar__link"
+                aria-current="page"
+              >
+                Adoption application
+              </a>
+            </li>
+            <li>
+              <a href="/account/volunteer" class="account-sidebar__link">
+                Volunteer application
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="account-page">
+        <div class="account-page__header">
+          <h1>My Adoption Applications</h1>
+          <p>View your submitted adoption applications.</p>
+        </div>
+
+        <div class="animal-table-wrapper">
+          <table class="animal-table">
+            <thead>
+              <tr>
+                <th>Animal</th>
+                <th>Submitted</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for application in applications %}
+              <tr>
+                <td>{{ application['animal_name'] }}</td>
+
+                <td>{{ application['submitted_at'] }}</td>
+
+                <td>
+                  <span class="animal-status">
+                    {{ application['status']|capitalize }}
+                  </span>
+                </td>
+              </tr>
+              {% else %}
+              <tr>
+                <td colspan="6" class="animal-management__empty">
+                  No adoption applications have been submitted yet.
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

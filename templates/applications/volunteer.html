@@ -13,53 +13,7 @@
   <body>
     <!-- Navigation Bar -->
     <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
-    <header class="navbar">
-      <div class="navbar__container">
-        <h2>Animal Shelter</h2>
-
-        <!-- Main Navigation -->
-        <nav class="navbar__main-nav">
-          <ul class="nav-list">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li><a href="volunteer" class="nav-link">Volunteer</a></li>
-            <li><a href="contact" class="nav-link">Contact Us</a></li>
-          </ul>
-        </nav>
-
-        <!-- User Actions -->
-        <div class="navbar__user-actions">
-          {% if current_user %}
-          <a
-            href="{{ url_for('account.index') }}"
-            class="nav-link nav-link--login"
-          >
-            {{ current_user["first_name"] }}
-          </a>
-
-          <a
-            href="{{ url_for('auth.logout') }}"
-            class="nav-link nav-link--login"
-          >
-            Log Out
-          </a>
-
-          {% if current_user["role"] == "admin" %}
-          <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
-            Administrator Account
-          </a>
-          {% endif %} {% else %}
-          <a href="{{ url_for('auth.login') }}" class="nav-link nav-link--login"
-            >Log In</a
-          >
-          <a
-            href="{{ url_for('auth.register') }}"
-            class="nav-link nav-link--cta"
-            >Sign Up</a
-          >
-          {% endif %}
-        </div>
-      </div>
-    </header>
+    {% include 'reusable/navbar.html' %}
 
     <main class="application-page">
       <header class="application-page__header">

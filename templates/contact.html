@@ -20,66 +20,7 @@
   </head>
 
   <body>
-    <header class="navbar">
-      <div class="navbar__container">
-        <h2>Animal Shelter</h2>
-
-        <nav class="navbar__main-nav">
-          <ul class="nav-list">
-            <li><a href="/" class="nav-link">Home</a></li>
-            <li>
-              <a
-                href="{{ url_for('applications.volunteer') }}"
-                class="nav-link"
-              >
-                Volunteer
-              </a>
-            </li>
-            <li>
-              <a href="{{ url_for('contact.index') }}" class="nav-link"
-                >Contact Us</a
-              >
-            </li>
-          </ul>
-        </nav>
-
-        <div class="navbar__user-actions">
-          {% if current_user %}
-          <a
-            href="{{ url_for('account.index') }}"
-            class="nav-link nav-link--login"
-          >
-            {{ current_user["first_name"] }}
-          </a>
-
-          <a
-            href="{{ url_for('auth.logout') }}"
-            class="nav-link nav-link--login"
-          >
-            Log Out
-          </a>
-
-          {% if current_user["role"] == "admin" %}
-          <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
-            Administrator Account
-          </a>
-          {% endif %} {% else %}
-          <a
-            href="{{ url_for('auth.login') }}"
-            class="nav-link nav-link--login"
-          >
-            Log In
-          </a>
-          <a
-            href="{{ url_for('auth.register') }}"
-            class="nav-link nav-link--cta"
-          >
-            Sign Up
-          </a>
-          {% endif %}
-        </div>
-      </div>
-    </header>
+    {% include 'reusable/navbar.html' %}
 
     <main class="contact-page">
       <section class="contact-page__header">

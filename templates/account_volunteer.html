@@ -1,0 +1,163 @@
+<!-- Evan Stone and David Adams -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My Account - Shelter</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
+    {% include 'reusable/navbar.html' %}
+
+    <div class="account-layout">
+      <!-- Account Sidebar -->
+      <aside class="account-sidebar">
+        <nav aria-label="Account sections">
+          <ul class="account-sidebar__list">
+            <li>
+              <a
+                href="{{ url_for('account.index') }}"
+                class="account-sidebar__link"
+              >
+                Account details
+              </a>
+            </li>
+            <li>
+              <a href="/account/adoption" class="account-sidebar__link">
+                Adoption application
+              </a>
+            </li>
+            <li>
+              <a
+                href="/account/volunteer"
+                class="account-sidebar__link"
+                aria-current="page"
+              >
+                Volunteer application
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </aside>
+
+      <main class="account-page">
+        <div class="account-page__header">
+          <h1>My Volunteer Applications</h1>
+          <p>View your submitted volunteer applications.</p>
+        </div>
+
+        <section class="account-section">
+          <h2>Personal Information</h2>
+
+          <form method="POST" action="{{ url_for('account.update') }}">
+            <div class="account-form__field">
+              <label for="first_name">First Name</label>
+              <input
+                type="text"
+                id="first_name"
+                name="first_name"
+                value="{{ user['first_name'] }}"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="last_name">Last Name</label>
+              <input
+                type="text"
+                id="last_name"
+                name="last_name"
+                value="{{ user['last_name'] }}"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ user['email'] }}"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="phone">Phone Number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                value="{{ user['phone'] or '' }}"
+              />
+            </div>
+
+            <button type="submit">Save Changes</button>
+          </form>
+        </section>
+
+        <section class="account-section">
+          <h2>Account Information</h2>
+
+          <p>
+            <strong>Account ID:</strong>
+            {{ user['user_id'] }}
+          </p>
+
+          <p>
+            <strong>Member Since:</strong>
+            {{ user['created_at'] }}
+          </p>
+        </section>
+
+        <section class="account-section">
+          <h2>Change Password</h2>
+
+          <form method="POST" action="{{ url_for('account.change_password') }}">
+            <div class="account-form__field">
+              <label for="current_password">Current Password</label>
+              <input
+                type="password"
+                id="current_password"
+                name="current_password"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="new_password">New Password</label>
+              <input
+                type="password"
+                id="new_password"
+                name="new_password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <div class="account-form__field">
+              <label for="confirm_password">Confirm New Password</label>
+              <input
+                type="password"
+                id="confirm_password"
+                name="confirm_password"
+                minlength="8"
+                required
+              />
+            </div>
+
+            <button type="submit">Change Password</button>
+          </form>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>
