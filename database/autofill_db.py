@@ -15,9 +15,8 @@ BEGIN TRANSACTION;
 -- 2. USERS
 -- =========================================
 
--- Password hashes below are placeholders for development.
--- Replace them with actual securely generated password hashes
--- before using this database in production.
+-- john.smith@example.com | 12345678
+-- admin@example.com | 12345678
 
 INSERT INTO Users
 (user_id, role_id, first_name, last_name, email, password_hash, phone)

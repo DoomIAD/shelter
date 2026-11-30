@@ -1,4 +1,3 @@
-
 # Animal Shelter Management System
 
 ## Project Overview
@@ -81,10 +80,10 @@ When `main.py` is first run, the application will initialize the database and pr
 
 The included database has a default administrator account:
 
-| Field | Credentials |
-|---|---|
-| Email | `root@gmail.com` |
-| Password | `password1` |
+| Field    | Credentials       |
+| -------- | ----------------- |
+| Email    | `admin@admin.com` |
+| Password | `12345678`        |
 
 Log in through the website using these credentials. Once logged in, navigate to the **Administrator Account** link to access the dashboard.
 
