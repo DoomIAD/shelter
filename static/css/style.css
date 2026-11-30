@@ -1124,7 +1124,7 @@ body {
 }
 
 .account-sidebar__link[aria-current="page"] {
-  background: #5750f1;
+  background: #963f3f;
   color: #fff;
 }
 
@@ -1151,7 +1151,7 @@ body {
 
 .nav-link.active {
   color: #ffffff;
-  background-color: #2563eb;
+  background-color: #963f3f;
   border-radius: 5px;
   font-weight: bold;
 }

@@ -241,16 +241,13 @@ body {
   min-height: 100vh;
   box-sizing: border-box;
   padding: 40px 16px;
-  background:
-    radial-gradient(40% 50% at 15% 20%, #ddd6fe, transparent 70%),
-    radial-gradient(35% 45% at 85% 25%, #fecdd3, transparent 70%),
-    radial-gradient(45% 50% at 60% 95%, #bfdbfe, transparent 70%), #f5f0ff;
+  background: #ffffff;
 }
 
 .cl-login10 {
   --cl-login10-ink: #18181b;
   --cl-login10-muted: #52525b;
-  --cl-login10-violet: #6d28d9;
+  --cl-login10-violet: #963f3f;
   --cl-login10-violet-soft: #ede9fe;
   --cl-login10-error: #be123c;
   width: 100%;
@@ -619,7 +616,7 @@ body {
 }
 
 .cl-login10__streak span:nth-child(-n + 5) {
-  background: #a78bfa;
+  background: #963f3f;
 }
 
 .cl-login10__streak span:nth-child(5) {
@@ -649,4 +646,26 @@ body {
     transition: none !important;
     animation: none !important;
   }
+}
+/* Flashed server messages (move into style.css if you prefer) */
+.cl-login10__flash {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  background: #f4f4f5;
+  color: #18181b;
+  border: 1px solid #e4e4e7;
+}
+.cl-login10__flash--error,
+.cl-login10__flash--danger {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fecdd3;
+}
+.cl-login10__flash--success {
+  background: #f0fdf4;
+  color: #166534;
+  border-color: #bbf7d0;
 }

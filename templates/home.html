@@ -130,21 +130,59 @@
       // Makes a list of only available animals
       const availableAnimals = P.filter((p) => p.status === "available");
 
-      // Build a checkbox group for each facet from the values found in the data
-      FACETS.forEach((f) => {
-        const vals = [...new Set(availableAnimals.map((p) => p[f]))].sort(
-          (a, b) =>
-            f === "size"
-              ? SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
-              : a.localeCompare(b),
-        );
-        $(`[data-facet=${f}]`).innerHTML = vals
-          .map(
-            (v) =>
-              `<label class="c"><input type="checkbox" name="${f}" value="${v}"> ${v}<span class="n">${availableAnimals.filter((p) => p[f] === v).length}</span></label>`,
-          )
-          .join("");
-      });
+      // Build or update facet checkboxes dynamically
+      function updateFacets(s) {
+        FACETS.forEach((f) => {
+
+          // Get animals matching every filter EXCEPT the current facet
+          const matching = availableAnimals.filter((p) =>
+            FACETS.every((other) =>
+              other === f || !s[other].length || s[other].includes(p[other])
+            ) &&
+            p.age_months >= s.min &&
+            p.age_months <= s.max &&
+            (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
+            (!s.search ||
+              p.name.toLowerCase().includes(s.search) ||
+              p.breed.toLowerCase().includes(s.search) ||
+              p.type.toLowerCase().includes(s.search))
+          );
+
+          // Get the currently selected values for this facet
+          const selected = s[f];
+
+          // Get options available in the remaining matching animals
+          const availableValues = [...new Set(matching.map((p) => p[f]))];
+
+          // Keep selected options visible, even if they no longer match
+          const vals = [...new Set([...availableValues, ...selected])].sort(
+            (a, b) =>
+              f === "size"
+                ? SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
+                : a.localeCompare(b)
+          );
+
+          // Rebuild the checkbox group
+          $(`[data-facet=${f}]`).innerHTML = vals.map((v) => {
+            const count = matching.filter((p) => p[f] === v).length;
+            const checked = selected.includes(v);
+
+            return `
+              <label class="c">
+                <input
+                  type="checkbox"
+                  name="${f}"
+                  value="${v}"
+                  ${checked ? "checked" : ""}
+                  ${count === 0 && !checked ? "disabled" : ""}
+                >
+                ${v}
+                <span class="n">${count}</span>
+              </label>
+            `;
+          }).join("");
+        });
+      }
 
       //====================================================================================================================================
 
@@ -170,6 +208,7 @@
       // Filter logic
       function run() {
         const s = state();
+        updateFacets(s);
 
         // Filters out animals not marked as "available"
         // Filters out items provided by filters FACETS

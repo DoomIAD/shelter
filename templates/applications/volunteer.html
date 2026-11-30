@@ -1,83 +1,175 @@
+
 <!doctype html>
 <html lang="en">
-  <head>
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Volunteer Opportunities</title>
     <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='css/style.css') }}"
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
     />
-  </head>
-  <body>
+</head>
+
+<body>
     {% include 'reusable/navbar.html' %}
 
     <main class="animal-management">
-      <header class="animal-management__toolbar">
-        <div>
-          <h1>Volunteer Opportunities</h1>
-          <p>
-            Browse available volunteer shifts and find an opportunity to help
-            our shelter.
-          </p>
-        </div>
-      </header>
 
-      <section class="volunteer-opportunities">
-        {% if shifts %}
-        <div class="volunteer-opportunities__grid">
-          {% for shift in shifts %}
-          <article class="volunteer-opportunity">
-            <div class="volunteer-opportunity__header">
-              <h2>{{ shift['title'] }}</h2>
-              <span class="opportunity-shift-count">
-                {{ shift['spots_remaining'] }} {{ 'space' if
-                shift['spots_remaining'] == 1 else 'spaces' }} available
-              </span>
+        <header class="animal-management__toolbar">
+            <div>
+                <h1>Volunteer Opportunities</h1>
+                <p>
+                    Browse volunteer opportunities, select an available
+                    shift, and apply to help our shelter.
+                </p>
+            </div>
+        </header>
+
+        <section class="volunteer-opportunities">
+
+            {% if shifts %}
+
+            <div class="volunteer-opportunities__grid">
+
+                {% for title, opportunity_shifts in shifts|groupby('title') %}
+
+                <article class="volunteer-opportunity">
+
+                    <div class="volunteer-opportunity__header">
+                        <h2>{{ title }}</h2>
+
+                        <span class="opportunity-shift-count">
+                            {{ opportunity_shifts|selectattr('spots_remaining', 'gt', 0)|list|length }}
+                            available shifts
+                        </span>
+                    </div>
+
+                    <p class="volunteer-opportunity__description">
+                        {{ opportunity_shifts[0]['description'] }}
+                    </p>
+
+                    <div class="volunteer-opportunity__details">
+
+                        <div class="volunteer-opportunity__detail">
+                            <span class="volunteer-opportunity__label">
+                                Available Shifts
+                            </span>
+
+                            <span>
+                                {{ opportunity_shifts|selectattr('spots_remaining', 'gt', 0)|list|length }}
+                                shifts available
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <div class="volunteer-opportunity__actions">
+
+                        <form
+                            class="volunteer-apply-form"
+                            action="{{ url_for('applications.volunteer_apply', shift_id=0) }}"
+                            method="GET"
+                        >
+
+                            <label
+                                class="volunteer-opportunity__label"
+                                for="shift-{{ loop.index }}"
+                            >
+                                Choose Your Shift
+                            </label>
+
+                            <select
+                                id="shift-{{ loop.index }}"
+                                name="shift_id"
+                                class="volunteer-opportunity__select"
+                                required
+                            >
+
+                                <option value="" selected disabled>
+                                    Select a date and time
+                                </option>
+
+                                {% for shift in opportunity_shifts %}
+
+                                    <option
+                                        value="{{ shift['shift_id'] }}"
+                                        {% if shift['spots_remaining'] <= 0 %}disabled{% endif %}
+                                    >
+                                        {{ shift['shift_date'] }}
+                                        |
+                                        {{ shift['time_start'] }} -
+                                        {{ shift['time_end'] }}
+                                        |
+                                        {% if shift['spots_remaining'] > 0 %}
+                                            {{ shift['spots_remaining'] }} spots available
+                                        {% else %}
+                                            Full
+                                        {% endif %}
+                                    </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <button
+                                type="submit"
+                                class="animal-management__add-button"
+                            >
+                                Apply for This Opportunity
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
             </div>
 
-            <p class="volunteer-opportunity__description">
-              {{ shift['description'] }}
-            </p>
+            {% else %}
 
-            <div class="volunteer-opportunity__details">
-              <div class="volunteer-opportunity__detail">
-                <span class="volunteer-opportunity__label">Date</span>
-                <span>{{ shift['shift_date'] }}</span>
-              </div>
-
-              <div class="volunteer-opportunity__detail">
-                <span class="volunteer-opportunity__label">Time</span>
-                <span>
-                  {{ shift['time_start'] }} - {{ shift['time_end'] }}
-                </span>
-              </div>
+            <div class="volunteer-opportunities__empty">
+                <h2>No Available Volunteer Shifts</h2>
+                <p>
+                    There are currently no available volunteer shifts.
+                    Please check back later for new opportunities.
+                </p>
             </div>
 
-            <div class="volunteer-opportunity__actions">
-              <a
-                class="animal-management__add-button"
-                href="{{ url_for(
-                      'applications.volunteer_apply',
-                      shift_id=shift['shift_id']
-                    ) }}"
-              >
-                Apply for This Shift
-              </a>
-            </div>
-          </article>
-          {% endfor %}
-        </div>
-        {% else %}
-        <div class="volunteer-opportunities__empty">
-          <h2>No Available Volunteer Shifts</h2>
-          <p>
-            There are currently no available volunteer shifts. Please check back
-            later for new opportunities.
-          </p>
-        </div>
-        {% endif %}
-      </section>
+            {% endif %}
+
+        </section>
+
     </main>
-  </body>
+
+    <script>
+        document.querySelectorAll('.volunteer-apply-form').forEach(form => {
+
+            form.addEventListener('submit', function(event) {
+
+                const select = form.querySelector('select');
+
+                if (!select.value) {
+                    event.preventDefault();
+                    alert('Please select a shift before applying.');
+                    return;
+                }
+
+                // Update the URL with the selected shift ID.
+                const selectedShiftId = select.value;
+
+                form.action = form.action.replace(
+                    /\/0\/?$/,
+                    '/' + selectedShiftId
+                );
+
+            });
+
+        });
+    </script>
+
+</body>
 </html>

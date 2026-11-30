@@ -1,3 +1,5 @@
+{% set path = request.path.rstrip('/') or '/' %}
+
 <header class="navbar">
   <div class="navbar__container">
     <h2>Animal Shelter</h2>
@@ -6,10 +8,7 @@
     <nav class="navbar__main-nav">
       <ul class="nav-list">
         <li>
-          <a
-            href="/"
-            class="nav-link {% if request.path == '/' %}active{% endif %}"
-          >
+          <a href="/" class="nav-link {% if path == '/' %}active{% endif %}">
             Home
           </a>
         </li>
@@ -17,7 +16,7 @@
         <li>
           <a
             href="/volunteer"
-            class="nav-link {% if request.path == '/volunteer' %}active{% endif %}"
+            class="nav-link {% if path == '/volunteer' or path.startswith('/volunteer/') %}active{% endif %}"
           >
             Volunteer
           </a>
@@ -26,7 +25,7 @@
         <li>
           <a
             href="/contact"
-            class="nav-link {% if request.endpoint == 'contact.index' %}active{% endif %}"
+            class="nav-link {% if path == '/contact' or path.startswith('/contact/') %}active{% endif %}"
           >
             Contact Us
           </a>
@@ -36,7 +35,7 @@
         <li>
           <a
             href="{{ url_for('admin.dashboard') }}"
-            class="nav-link {% if request.endpoint == 'admin.dashboard' %}active{% endif %}"
+            class="nav-link {% if request.path == '/admin' or request.path.startswith('/admin/') %}active{% endif %}"
           >
             Administrator Portal
           </a>
@@ -50,7 +49,7 @@
       {% if current_user %}
       <a
         href="{{ url_for('account.index') }}"
-        class="nav-link nav-link--login {% if request.endpoint == 'account.index' %}active{% endif %}"
+        class="nav-link nav-link--login {% if request.endpoint and request.endpoint.startswith('account.') %}active{% endif %}"
       >
         {{ current_user["first_name"] }}
       </a>

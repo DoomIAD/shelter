@@ -87,7 +87,7 @@
                 </td>
 
                 <td class="opportunity-description">
-                  {{ opportunity["description"] }}
+                  {{ opportunity["description"] | truncate(70, True, "...") }}
                 </td>
 
                 <td>
@@ -98,14 +98,6 @@
 
                 <td>
                   <div class="opportunity-actions">
-                    <a
-                      href="{{ url_for('admin_volunteering.edit_opportunity', opportunity_id=opportunity['opportunity_id']) }}"
-                      class="opportunity-action opportunity-action--edit"
-                    >
-                      <i class="fa fa-pencil" aria-hidden="true"></i>
-                      <span>Edit</span>
-                    </a>
-
                     <form
                       method="POST"
                       action="{{ url_for('admin_volunteering.delete_opportunity', opportunity_id=opportunity['opportunity_id']) }}"

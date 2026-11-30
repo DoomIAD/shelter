@@ -20,8 +20,8 @@
     "text-sm font-medium text-slate-700" %} {% set input_cls = "w-full
     rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base
     text-slate-900 transition placeholder:text-slate-400 hover:border-slate-300
-    focus:border-[#5750f1] focus:bg-white focus:outline-none focus:ring-4
-    focus:ring-[#5750f1]/15 box-border min-w-0 max-w-full" %}
+    focus:border-[#963f3f] focus:bg-white focus:outline-none focus:ring-4
+    focus:ring-[#963f3f]/15 box-border min-w-0 max-w-full" %}
 
     <main
       class="application-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-14"
@@ -31,7 +31,7 @@
       >
         <!-- Left: animal -->
         <aside
-          class="application-animal flex h-full min-w-0 flex-col bg-slate-900 text-slate-100"
+          class="application-animal flex h-full min-w-0 flex-col bg-[#702f2f] text-slate-100"
         >
           <div class="flex flex-1 flex-col">
             {% if animal['image_path'] %}
@@ -46,7 +46,7 @@
               class="application-animal__details flex flex-1 flex-col gap-6 p-6 sm:p-8"
             >
               <div class="flex flex-col gap-1">
-                <p class="text-sm text-slate-400">You're applying to adopt</p>
+                <p class="text-sm text-slate-300">You're applying to adopt</p>
                 <h1 class="text-4xl font-semibold tracking-tight text-white">
                   {{ animal['name'] }}
                 </h1>
@@ -56,25 +56,25 @@
                 <div
                   class="flex items-baseline justify-between gap-4 py-3 first:pt-0"
                 >
-                  <dt class="text-slate-400">Type</dt>
+                  <dt class="text-slate-300">Type</dt>
                   <dd class="text-right font-medium text-white">
                     {{ animal['type'] }}
                   </dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 py-3">
-                  <dt class="text-slate-400">Breed</dt>
+                  <dt class="text-slate-300">Breed</dt>
                   <dd class="text-right font-medium text-white">
                     {{ animal['breed'] }}
                   </dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 py-3">
-                  <dt class="text-slate-400">Age</dt>
+                  <dt class="text-slate-300">Age</dt>
                   <dd class="text-right font-medium text-white">
                     {{ animal['age_months'] }} months
                   </dd>
                 </div>
                 <div class="flex items-baseline justify-between gap-4 py-3">
-                  <dt class="text-slate-400">Size</dt>
+                  <dt class="text-slate-300">Size</dt>
                   <dd class="text-right font-medium text-white">
                     {{ animal['size'] }}
                   </dd>
@@ -82,7 +82,7 @@
                 <div
                   class="flex items-baseline justify-between gap-4 py-3 last:pb-0"
                 >
-                  <dt class="text-slate-400">Sex</dt>
+                  <dt class="text-slate-300">Sex</dt>
                   <dd class="text-right font-medium text-white">
                     {{ animal['sex'] }}
                   </dd>
@@ -91,7 +91,7 @@
 
               {% if animal['description'] %}
               <p
-                class="border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-300"
+                class="border-t border-white/10 pt-6 text-sm leading-relaxed text-slate-200"
               >
                 {{ animal['description'] }}
               </p>
@@ -108,7 +108,7 @@
             </h2>
             <p class="text-base text-slate-500">
               Tell us a bit about you and your home. Fields marked
-              <span class="font-medium text-red-500">*</span> are required.
+              <span class="font-medium text-[#963f3f]">*</span> are required.
             </p>
           </header>
 
@@ -124,7 +124,7 @@
               <!-- Street Address -->
               <div class="application-form__field flex min-w-0 flex-col gap-2">
                 <label for="address_line" class="{{ label_cls }}">
-                  Street address<span class="ml-0.5 text-red-500">*</span>
+                  Street address<span class="ml-0.5 text-[#963f3f]">*</span>
                 </label>
                 <input
                   type="text"
@@ -145,7 +145,7 @@
                   class="application-form__field flex min-w-0 flex-col gap-2"
                 >
                   <label for="city" class="{{ label_cls }}">
-                    City<span class="ml-0.5 text-red-500">*</span>
+                    City<span class="ml-0.5 text-[#963f3f]">*</span>
                   </label>
                   <input
                     type="text"
@@ -162,7 +162,7 @@
                   class="application-form__field flex min-w-0 flex-col gap-2"
                 >
                   <label for="state" class="{{ label_cls }}">
-                    State<span class="ml-0.5 text-red-500">*</span>
+                    State<span class="ml-0.5 text-[#963f3f]">*</span>
                   </label>
                   <input
                     type="text"
@@ -179,7 +179,7 @@
                   class="application-form__field flex min-w-0 flex-col gap-2"
                 >
                   <label for="zip_code" class="{{ label_cls }}">
-                    ZIP code<span class="ml-0.5 text-red-500">*</span>
+                    ZIP code<span class="ml-0.5 text-[#963f3f]">*</span>
                   </label>
                   <input
                     type="text"
@@ -197,7 +197,7 @@
               <!-- Phone -->
               <div class="application-form__field flex min-w-0 flex-col gap-2">
                 <label for="phone" class="{{ label_cls }}">
-                  Phone number<span class="ml-0.5 text-red-500">*</span>
+                  Phone number<span class="ml-0.5 text-[#963f3f]">*</span>
                 </label>
                 <input
                   type="tel"
@@ -224,7 +224,7 @@
               <!-- Living Situation -->
               <div class="application-form__field flex min-w-0 flex-col gap-2">
                 <label for="living_situation" class="{{ label_cls }}">
-                  Living situation<span class="ml-0.5 text-red-500">*</span>
+                  Living situation<span class="ml-0.5 text-[#963f3f]">*</span>
                 </label>
                 <textarea
                   id="living_situation"
@@ -239,7 +239,7 @@
               <!-- Previous Pet Experience -->
               <div class="application-form__field flex min-w-0 flex-col gap-2">
                 <label for="pet_experience" class="{{ label_cls }}">
-                  Previous pet experience<span class="ml-0.5 text-red-500"
+                  Previous pet experience<span class="ml-0.5 text-[#963f3f]"
                     >*</span
                   >
                 </label>
@@ -273,14 +273,14 @@
             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
               <a
                 href="{{ request.referrer or '/' }}"
-                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-base font-medium text-slate-700 transition hover:bg-slate-50 focus:border-[#5750f1] focus:outline-none focus:ring-4 focus:ring-[#5750f1]/15 active:scale-[0.99] sm:w-auto"
+                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-base font-medium text-slate-700 transition hover:bg-slate-50 focus:border-[#963f3f] focus:outline-none focus:ring-4 focus:ring-[#963f3f]/15 active:scale-[0.99] sm:w-auto"
               >
                 Cancel
               </a>
 
               <button
                 type="submit"
-                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#5750f1] px-8 text-base font-medium text-white shadow-lg shadow-[#5750f1]/25 transition hover:bg-[#4a43d9] focus:outline-none focus:ring-4 focus:ring-[#5750f1]/30 active:scale-[0.99] sm:w-auto"
+                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#963f3f] px-8 text-base font-medium text-white shadow-lg shadow-[#963f3f]/25 transition hover:bg-[#7d3434] focus:outline-none focus:ring-4 focus:ring-[#963f3f]/30 active:scale-[0.99] sm:w-auto"
               >
                 Submit application
               </button>

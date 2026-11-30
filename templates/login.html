@@ -17,30 +17,6 @@ active_tab|default('signup' if request.endpoint == 'auth.register' else 'login')
       rel="stylesheet"
       href="{{ url_for('static', filename='css/login_style.css') }}"
     />
-    <style>
-      /* Flashed server messages (move into style.css if you prefer) */
-      .cl-login10__flash {
-        margin: 0 0 12px;
-        padding: 10px 14px;
-        border-radius: 10px;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        background: #f4f4f5;
-        color: #18181b;
-        border: 1px solid #e4e4e7;
-      }
-      .cl-login10__flash--error,
-      .cl-login10__flash--danger {
-        background: #fff1f2;
-        color: #9f1239;
-        border-color: #fecdd3;
-      }
-      .cl-login10__flash--success {
-        background: #f0fdf4;
-        color: #166534;
-        border-color: #bbf7d0;
-      }
-    </style>
   </head>
   <body>
     <main class="cl-login10-demo">
