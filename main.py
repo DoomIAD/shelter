@@ -48,7 +48,7 @@ app.register_blueprint(contact)
 app.register_blueprint(admin_messages)
 
 init_db()
-autofill_animals()
+#autofill_animals()
 
 @app.context_processor
 def inject_user():

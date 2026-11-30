@@ -222,4 +222,4 @@ def init_db():
                 ("user",)
             ]
         )
-        create_default_admin(conn)
+        #create_default_admin(conn)
