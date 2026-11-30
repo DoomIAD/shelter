@@ -1,80 +1,125 @@
-<!-- Evan Stone and David Adams -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Volunteer Shift</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Copy your admin navigation bar here -->
+    <title>Edit Volunteer Shift - Shelter Admin</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <!-- Keep the same navigation markup or include as your other admin pages -->
 
     <main class="animal-management">
+      <!-- Page Toolbar -->
+      <div class="animal-management__toolbar">
+        <div>
+          <h1>Edit Volunteer Shift</h1>
+          <p>Update the date, time, and volunteer capacity for this shift.</p>
+        </div>
 
-        <h1>Edit Volunteer Shift</h1>
-        <h2>{{ opportunity['title'] }}</h2>
-
-        <form method="POST" class="application-form">
-
-            <div class="application-form__field">
-                <label for="shift_date">Date</label>
-                <input
-                    type="date"
-                    id="shift_date"
-                    name="shift_date"
-                    value="{{ shift['shift_date'] }}"
-                    required
-                >
-            </div>
-
-            <div class="application-form__field">
-                <label for="time_start">Start Time</label>
-                <input
-                    type="time"
-                    id="time_start"
-                    name="time_start"
-                    value="{{ shift['time_start'] }}"
-                    required
-                >
-            </div>
-
-            <div class="application-form__field">
-                <label for="time_end">End Time</label>
-                <input
-                    type="time"
-                    id="time_end"
-                    name="time_end"
-                    value="{{ shift['time_end'] }}"
-                    required
-                >
-            </div>
-
-            <div class="application-form__field">
-                <label for="capacity">Volunteer Capacity</label>
-                <input
-                    type="number"
-                    id="capacity"
-                    name="capacity"
-                    min="1"
-                    value="{{ shift['capacity'] }}"
-                    required
-                >
-            </div>
-
-            <button type="submit">Save Changes</button>
-
-            <a href="{{ url_for(
+        <a
+          href="{{ url_for(
                 'admin_volunteering.shifts',
                 opportunity_id=opportunity['opportunity_id']
-            ) }}">
-                Cancel
-            </a>
+            ) }}"
+          class="animal-management__back-button"
+        >
+          Back to Shifts
+        </a>
+      </div>
 
-        </form>
+      <!-- Opportunity Information -->
+      <section class="animal-form__section">
+        <h2>Volunteer Opportunity</h2>
 
+        <div class="application-review__value">{{ opportunity['title'] }}</div>
+      </section>
+
+      <!-- Edit Shift Form -->
+      <form method="POST" class="animal-form">
+        <section class="animal-form__section">
+          <h2>Shift Information</h2>
+
+          <div class="animal-form__grid">
+            <div class="animal-form__field">
+              <label for="shift_date">Date</label>
+              <input
+                type="date"
+                id="shift_date"
+                name="shift_date"
+                value="{{ shift['shift_date'] }}"
+                required
+              />
+            </div>
+
+            <div class="animal-form__field">
+              <label for="capacity">Volunteer Capacity</label>
+              <input
+                type="number"
+                id="capacity"
+                name="capacity"
+                min="1"
+                value="{{ shift['capacity'] }}"
+                required
+              />
+            </div>
+
+            <div class="animal-form__field">
+              <label for="time_start">Start Time</label>
+              <input
+                type="time"
+                id="time_start"
+                name="time_start"
+                value="{{ shift['time_start'] }}"
+                required
+              />
+            </div>
+
+            <div class="animal-form__field">
+              <label for="time_end">End Time</label>
+              <input
+                type="time"
+                id="time_end"
+                name="time_end"
+                value="{{ shift['time_end'] }}"
+                required
+              />
+            </div>
+          </div>
+        </section>
+
+        <!-- Form Actions -->
+        <div class="animal-form__actions">
+          <a
+            href="{{ url_for(
+                    'admin_volunteering.shifts',
+                    opportunity_id=opportunity['opportunity_id']
+                ) }}"
+            class="animal-form__cancel-button"
+          >
+            Cancel
+          </a>
+
+          <button type="submit" class="animal-management__add-button">
+            Save Changes
+          </button>
+        </div>
+      </form>
     </main>
-
-</body>
+  </body>
 </html>

@@ -1,74 +1,186 @@
 <!-- Evan Stone and David Adams -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Volunteer Application</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <!-- Copy your public website navigation bar here -->
+    <title>Volunteer Application - Shelter</title>
 
-    <main class="application-page">
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
 
-        <header class="application-page__header">
-            <h1>Volunteer Application</h1>
-            <p>Complete the form below to apply for this volunteer shift.</p>
-        </header>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  </head>
 
-        <section class="application-animal">
-            <div class="application-animal__details">
-                <h2>{{ shift['title'] }}</h2>
+  <body class="min-h-screen bg-slate-100 text-slate-900 antialiased">
+    <!-- Copy the navigation markup from your homepage here -->
 
-                <p>{{ shift['description'] }}</p>
+    {% set label_cls = "text-sm font-medium text-slate-700" %} {% set input_cls
+    = "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-base
+    text-slate-900 transition placeholder:text-slate-400 hover:border-slate-300
+    focus:border-[#5750f1] focus:bg-white focus:outline-none focus:ring-4
+    focus:ring-[#5750f1]/15 box-border min-w-0 max-w-full" %}
 
-                <p>
-                    <strong>Date:</strong>
-                    {{ shift['shift_date'] }}
-                </p>
+    <main
+      class="application-page mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 lg:py-14"
+    >
+      <div
+        class="min-w-0 items-stretch overflow-hidden rounded-3xl bg-white shadow-xl shadow-slate-900/5 ring-1 ring-slate-900/5 lg:grid lg:grid-cols-[24rem_minmax(0,1fr)]"
+      >
+        <!-- Left: Volunteer Shift Information -->
+        <aside
+          class="application-animal flex h-full min-w-0 flex-col bg-slate-900 text-slate-100"
+        >
+          <div
+            class="application-animal__details flex flex-1 flex-col gap-6 p-6 sm:p-8"
+          >
+            <div class="flex flex-col gap-2">
+              <p class="text-sm text-slate-400">
+                You're applying to volunteer for
+              </p>
 
-                <p>
-                    <strong>Time:</strong>
-                    {{ shift['time_start'] }} - {{ shift['time_end'] }}
-                </p>
-
-                <p>
-                    <strong>Available Spaces:</strong>
-                    {{ shift['spots_remaining'] }}
-                </p>
+              <h1 class="text-3xl font-semibold tracking-tight text-white">
+                {{ shift['title'] }}
+              </h1>
             </div>
+
+            <!-- Shift Details -->
+            <dl class="divide-y divide-white/10 text-sm">
+              <div
+                class="flex items-baseline justify-between gap-4 py-4 first:pt-0"
+              >
+                <dt class="text-slate-400">Date</dt>
+
+                <dd class="text-right font-medium text-white">
+                  {{ shift['shift_date'] }}
+                </dd>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-4 py-4">
+                <dt class="text-slate-400">Start time</dt>
+
+                <dd class="text-right font-medium text-white">
+                  {{ shift['time_start'] }}
+                </dd>
+              </div>
+
+              <div class="flex items-baseline justify-between gap-4 py-4">
+                <dt class="text-slate-400">End time</dt>
+
+                <dd class="text-right font-medium text-white">
+                  {{ shift['time_end'] }}
+                </dd>
+              </div>
+
+              <div
+                class="flex items-baseline justify-between gap-4 py-4 last:pb-0"
+              >
+                <dt class="text-slate-400">Available spaces</dt>
+
+                <dd class="text-right font-medium text-white">
+                  {{ shift['spots_remaining'] }}
+                </dd>
+              </div>
+            </dl>
+
+            <!-- Shift Description -->
+            {% if shift['description'] %}
+
+            <div class="border-t border-white/10 pt-6">
+              <h2 class="mb-3 text-sm font-semibold text-white">
+                About this opportunity
+              </h2>
+
+              <p class="text-sm leading-relaxed text-slate-300">
+                {{ shift['description'] }}
+              </p>
+            </div>
+
+            {% endif %}
+
+            <!-- Encouragement -->
+            <div class="mt-auto border-t border-white/10 pt-6">
+              <p class="text-sm leading-relaxed text-slate-400">
+                Every volunteer makes a difference. Thank you for considering
+                giving your time to help animals in need.
+              </p>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right: Application Form -->
+        <section class="application-form-section min-w-0 p-6 sm:p-10 lg:p-12">
+          <!-- Form Header -->
+          <header class="application-page__header mb-8 flex flex-col gap-2">
+            <h2 class="text-3xl font-semibold tracking-tight text-slate-900">
+              Volunteer application
+            </h2>
+
+            <p class="text-base text-slate-500">
+              Tell us a little about yourself and why you'd like to volunteer.
+              Fields marked
+              <span class="font-medium text-red-500">*</span>
+              are required.
+            </p>
+          </header>
+
+          <form method="POST" class="flex min-w-0 flex-col gap-10">
+            <!-- About You -->
+            <fieldset class="flex min-w-0 flex-col gap-5">
+              <legend
+                class="mb-1 max-w-full whitespace-normal px-0 text-lg font-semibold text-slate-900"
+              >
+                About you
+              </legend>
+
+              <div class="application-form__field flex min-w-0 flex-col gap-2">
+                <label for="application_info" class="{{ label_cls }}">
+                  Tell us about yourself and why you want to volunteer
+                  <span class="ml-0.5 text-red-500">*</span>
+                </label>
+
+                <textarea
+                  id="application_info"
+                  name="application_info"
+                  rows="7"
+                  placeholder="Tell us about yourself, your interests, any relevant experience, and what motivates you to volunteer..."
+                  class="{{ input_cls }}"
+                  required
+                ></textarea>
+
+                <p class="text-xs leading-relaxed text-slate-400">
+                  Share anything that might help us get to know you and
+                  understand your interest in volunteering.
+                </p>
+              </div>
+            </fieldset>
+
+            <!-- Cancel / Submit -->
+            <div
+              class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-8 sm:flex-row sm:justify-end"
+            >
+              <a
+                href="{{ url_for('applications.volunteer') }}"
+                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-6 text-base font-medium text-slate-700 transition hover:bg-slate-50 focus:border-[#5750f1] focus:outline-none focus:ring-4 focus:ring-[#5750f1]/15 active:scale-[0.99] sm:w-auto"
+              >
+                Cancel
+              </a>
+
+              <button
+                type="submit"
+                class="flex h-12 w-full cursor-pointer items-center justify-center rounded-xl bg-[#5750f1] px-8 text-base font-medium text-white shadow-lg shadow-[#5750f1]/25 transition hover:bg-[#4a43d9] focus:outline-none focus:ring-4 focus:ring-[#5750f1]/30 active:scale-[0.99] sm:w-auto"
+              >
+                Submit application
+              </button>
+            </div>
+          </form>
         </section>
-
-        <section class="application-form-section">
-            <h2>About You</h2>
-
-            <form method="POST" class="application-form">
-
-                <div class="application-form__field">
-                    <label for="application_info">
-                        Tell us a little about yourself and why you want to volunteer.
-                    </label>
-
-                    <textarea
-                        id="application_info"
-                        name="application_info"
-                        rows="6"
-                        required
-                    ></textarea>
-                </div>
-
-                <button type="submit">Submit Application</button>
-
-                <a href="{{ url_for('applications.volunteer') }}">
-                    Back to Volunteer Opportunities
-                </a>
-
-            </form>
-        </section>
-
+      </div>
     </main>
-
-</body>
+  </body>
 </html>

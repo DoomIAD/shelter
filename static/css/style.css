@@ -1169,3 +1169,490 @@ body {
 .account-sidebar__logout a:hover {
   background-color: #fee2e2;
 }
+
+/* =====================================
+   EDIT ANIMAL FORM
+===================================== */
+
+.animal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+/* Form Sections */
+
+.animal-form__section {
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 25px 28px;
+}
+
+.animal-form__section h2 {
+  font-size: 19px;
+  margin: 0 0 7px;
+  color: #333333;
+}
+
+.animal-form__description {
+  color: #777777;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+
+/* Form Grid */
+
+.animal-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px 25px;
+}
+
+.animal-form__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.animal-form__field--full {
+  grid-column: 1 / -1;
+}
+
+/* Labels */
+
+.animal-form__field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #444444;
+  margin-bottom: 8px;
+}
+
+/* Inputs */
+
+.animal-form__field input,
+.animal-form__field select,
+.animal-form__field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+
+  background: #ffffff;
+  color: #333333;
+
+  font-family: inherit;
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.animal-form__field input,
+.animal-form__field select {
+  min-height: 44px;
+}
+
+.animal-form__field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.animal-form__field input:focus,
+.animal-form__field select:focus,
+.animal-form__field textarea:focus {
+  outline: none;
+  border-color: #4b8065;
+  box-shadow: 0 0 0 3px rgba(75, 128, 101, 0.12);
+}
+
+/* Form Actions */
+
+.animal-form__actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 0 15px;
+}
+
+.animal-form__cancel-button {
+  display: inline-block;
+  padding: 12px 22px;
+
+  background: #f3f3f3;
+  color: #444444;
+
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+
+  transition: background 0.2s ease;
+}
+
+.animal-form__cancel-button:hover {
+  background: #e8e8e8;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 650px) {
+  .animal-form__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .animal-form__field--full {
+    grid-column: auto;
+  }
+
+  .animal-form__section {
+    padding: 20px;
+  }
+
+  .animal-form__actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .animal-form__actions a,
+  .animal-form__actions button {
+    width: 100%;
+    text-align: center;
+    box-sizing: border-box;
+  }
+}
+
+/* =====================================
+   ANIMAL MANAGEMENT PAGE SPACING
+===================================== */
+
+.animal-management {
+  width: calc(100% - 80px);
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 35px 0 60px;
+  box-sizing: border-box;
+}
+
+/* Toolbar spacing */
+
+.animal-management__toolbar {
+  margin-bottom: 30px;
+}
+
+/* Form spacing */
+
+.animal-form {
+  width: 100%;
+  margin-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* Section spacing */
+
+.animal-form__section {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+/* Responsive spacing */
+
+@media (max-width: 768px) {
+  .animal-management {
+    width: calc(100% - 40px);
+    padding-top: 25px;
+  }
+
+  .animal-form__section {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .animal-management {
+    width: calc(100% - 28px);
+    padding-top: 20px;
+  }
+
+  .animal-form__section {
+    padding: 18px;
+  }
+}
+
+/* =====================================
+   ADD ANIMAL PAGE
+===================================== */
+
+/* Consistent typography */
+
+.animal-management,
+.animal-management input,
+.animal-management select,
+.animal-management textarea,
+.animal-management button {
+  font-family: "Atkinson Hyperlegible", sans-serif;
+}
+
+/* Image Upload */
+
+.animal-form__field input[type="file"] {
+  padding: 10px;
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.animal-form__field input[type="file"]::file-selector-button {
+  padding: 8px 13px;
+  margin-right: 12px;
+
+  background: #f3f3f3;
+  color: #444444;
+
+  border: 1px solid #dddddd;
+  border-radius: 5px;
+
+  font-family: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.animal-form__field input[type="file"]::file-selector-button:hover {
+  background: #e8e8e8;
+}
+
+/* Image Upload Hint */
+
+.animal-form__hint {
+  margin-top: 7px;
+  color: #777777;
+  font-size: 12px;
+}
+
+/* Consistent form spacing */
+
+.animal-form {
+  margin-top: 0;
+}
+
+.animal-form__section {
+  margin: 0;
+}
+
+/* Read-only application information */
+.application-review__value {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  background: #f8f9f8;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #333;
+  min-height: 42px;
+}
+
+.application-review__message {
+  min-height: 100px;
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.application-review__reviewed {
+  margin: 0;
+  color: #666;
+  font-size: 13px;
+}
+
+/* Delete user button */
+.user-management__delete-button {
+  padding: 12px 20px;
+  background: #fff;
+  color: #b42318;
+  border: 1px solid #b42318;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.user-management__delete-button:hover {
+  background: #b42318;
+  color: #fff;
+}
+
+/* Contact message content */
+.contact-message__content {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px;
+  background: #f8f9f8;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+tbody tr {
+  position: relative; /* anchor for the stretched link */
+}
+
+.opportunity-title-link::after {
+  content: "";
+  position: absolute;
+  inset: 0; /* covers the whole row */
+}
+
+/* Lift the actions above the stretched link so they stay clickable */
+.opportunity-actions {
+  position: relative;
+  z-index: 1;
+}
+
+/* Optional: visual feedback */
+tbody tr:hover {
+  background-color: #f5f5f5;
+  cursor: pointer;
+}
+
+.volunteer-opportunities {
+  width: 100%;
+}
+
+.volunteer-opportunities__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.volunteer-opportunity {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.volunteer-opportunity__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.volunteer-opportunity__header h2 {
+  margin: 0;
+  color: #292929;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.volunteer-opportunity__description {
+  margin: 0;
+  color: #555;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.volunteer-opportunity__details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+  padding: 16px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.volunteer-opportunity__detail {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #444;
+  font-size: 14px;
+}
+
+.volunteer-opportunity__label {
+  color: #777;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.volunteer-opportunity__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: auto;
+}
+
+.volunteer-opportunity__actions a {
+  text-decoration: none;
+  text-align: center;
+}
+
+.volunteer-opportunities__empty {
+  padding: 45px 30px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+}
+
+.volunteer-opportunities__empty h2 {
+  margin: 0 0 10px;
+  color: #292929;
+  font-size: 20px;
+}
+
+.volunteer-opportunities__empty p {
+  margin: 0;
+  color: #666;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .volunteer-opportunities__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .volunteer-opportunity {
+    padding: 20px;
+  }
+
+  .volunteer-opportunity__header {
+    flex-direction: column;
+  }
+
+  .volunteer-opportunity__details {
+    grid-template-columns: 1fr;
+  }
+
+  .volunteer-opportunity__actions {
+    justify-content: stretch;
+  }
+
+  .volunteer-opportunity__actions a {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

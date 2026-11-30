@@ -1,9 +1,8 @@
-<!-- Evan Stone and David Adams -->
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Volunteer Opportunities</title>
     <link
       rel="stylesheet"
@@ -11,56 +10,74 @@
     />
   </head>
   <body>
-    <!-- Navigation Bar -->
-    <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
     {% include 'reusable/navbar.html' %}
 
-    <main class="application-page">
-      <header class="application-page__header">
-        <h1>Volunteer Opportunities</h1>
-        <p>
-          Browse our available volunteer shifts and find an opportunity to help
-          our shelter.
-        </p>
+    <main class="animal-management">
+      <header class="animal-management__toolbar">
+        <div>
+          <h1>Volunteer Opportunities</h1>
+          <p>
+            Browse available volunteer shifts and find an opportunity to help
+            our shelter.
+          </p>
+        </div>
       </header>
 
-      {% if shifts %}
-      <div class="volunteer-shifts">
-        {% for shift in shifts %}
-        <section class="volunteer-shift">
-          <h2>{{ shift['title'] }}</h2>
+      <section class="volunteer-opportunities">
+        {% if shifts %}
+        <div class="volunteer-opportunities__grid">
+          {% for shift in shifts %}
+          <article class="volunteer-opportunity">
+            <div class="volunteer-opportunity__header">
+              <h2>{{ shift['title'] }}</h2>
+              <span class="opportunity-shift-count">
+                {{ shift['spots_remaining'] }} {{ 'space' if
+                shift['spots_remaining'] == 1 else 'spaces' }} available
+              </span>
+            </div>
 
-          <p>{{ shift['description'] }}</p>
+            <p class="volunteer-opportunity__description">
+              {{ shift['description'] }}
+            </p>
 
+            <div class="volunteer-opportunity__details">
+              <div class="volunteer-opportunity__detail">
+                <span class="volunteer-opportunity__label">Date</span>
+                <span>{{ shift['shift_date'] }}</span>
+              </div>
+
+              <div class="volunteer-opportunity__detail">
+                <span class="volunteer-opportunity__label">Time</span>
+                <span>
+                  {{ shift['time_start'] }} - {{ shift['time_end'] }}
+                </span>
+              </div>
+            </div>
+
+            <div class="volunteer-opportunity__actions">
+              <a
+                class="animal-management__add-button"
+                href="{{ url_for(
+                      'applications.volunteer_apply',
+                      shift_id=shift['shift_id']
+                    ) }}"
+              >
+                Apply for This Shift
+              </a>
+            </div>
+          </article>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="volunteer-opportunities__empty">
+          <h2>No Available Volunteer Shifts</h2>
           <p>
-            <strong>Date:</strong>
-            {{ shift['shift_date'] }}
+            There are currently no available volunteer shifts. Please check back
+            later for new opportunities.
           </p>
-
-          <p>
-            <strong>Time:</strong>
-            {{ shift['time_start'] }} - {{ shift['time_end'] }}
-          </p>
-
-          <p>
-            <strong>Available Spaces:</strong>
-            {{ shift['spots_remaining'] }}
-          </p>
-
-          <a
-            href="{{ url_for(
-                            'applications.volunteer_apply',
-                            shift_id=shift['shift_id']
-                        ) }}"
-          >
-            Apply for This Shift
-          </a>
-        </section>
-        {% endfor %}
-      </div>
-      {% else %}
-      <p>There are currently no available volunteer shifts.</p>
-      {% endif %}
+        </div>
+        {% endif %}
+      </section>
     </main>
   </body>
 </html>

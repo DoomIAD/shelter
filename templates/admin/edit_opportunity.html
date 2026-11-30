@@ -1,50 +1,87 @@
-<!-- Evan Stone and David Adams -->
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Volunteer Opportunity</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Copy the admin navigation bar from your other admin pages here -->
+    <title>Edit Volunteer Opportunity - Shelter Admin</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- Navigation -->
+    <!-- Keep the same navigation markup or include as your other admin pages -->
 
     <main class="animal-management">
-        <h1>Edit Volunteer Opportunity</h1>
+      <!-- Page Toolbar -->
+      <div class="animal-management__toolbar">
+        <div>
+          <h1>Edit Volunteer Opportunity</h1>
+          <p>Update the details of this volunteer opportunity.</p>
+        </div>
 
-        <form method="POST" class="application-form">
+        <a
+          href="{{ url_for('admin_volunteering.opportunities') }}"
+          class="animal-management__back-button"
+        >
+          Back to Opportunities
+        </a>
+      </div>
 
-            <div class="application-form__field">
-                <label for="title">Opportunity Title</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    value="{{ opportunity['title'] }}"
-                    required
-                >
+      <!-- Edit Opportunity Form -->
+      <form method="POST" class="animal-form">
+        <section class="animal-form__section">
+          <h2>Opportunity Information</h2>
+
+          <div class="animal-form__grid">
+            <div class="animal-form__field animal-form__field--full">
+              <label for="title">Opportunity Title</label>
+
+              <input
+                type="text"
+                id="title"
+                name="title"
+                value="{{ opportunity['title'] }}"
+                required
+              />
             </div>
 
-            <div class="application-form__field">
-                <label for="description">Description</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    rows="6"
-                    required
-                >{{ opportunity['description'] }}</textarea>
+            <div class="animal-form__field animal-form__field--full">
+              <label for="description">Description</label>
+
+              <textarea id="description" name="description" rows="6" required>
+{{ opportunity['description'] }}</textarea
+              >
             </div>
+          </div>
+        </section>
 
-            <button type="submit">Save Changes</button>
+        <!-- Form Actions -->
+        <div class="animal-form__actions">
+          <a
+            href="{{ url_for('admin_volunteering.opportunities') }}"
+            class="animal-form__cancel-button"
+          >
+            Cancel
+          </a>
 
-            <a href="{{ url_for('admin_volunteering.opportunities') }}">
-                Cancel
-            </a>
-
-        </form>
+          <button type="submit" class="animal-management__add-button">
+            Save Changes
+          </button>
+        </div>
+      </form>
     </main>
-
-</body>
+  </body>
 </html>

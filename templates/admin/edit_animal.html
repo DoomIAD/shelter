@@ -1,13 +1,21 @@
+
 <!-- Evan Stone and David Adams -->
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Edit Animal - Shelter Admin</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <main class="animal-management">
+
+    <!-- Page Toolbar -->
     <div class="animal-management__toolbar">
         <div>
             <h1>Edit Animal</h1>
@@ -20,118 +28,168 @@
         </a>
     </div>
 
+
     <form method="POST" class="animal-form">
 
-        <div class="animal-form__field">
-            <label for="name">Name</label>
-            <input type="text"
-                   id="name"
-                   name="name"
-                   value="{{ animal['name'] }}"
-                   required>
-        </div>
+        <!-- Basic Information -->
+        <div class="animal-form__section">
 
-        <div class="animal-form__field">
-            <label for="type">Animal Type</label>
-            <input type="text"
-                id="type"
-                name="type"
-                value="{{ animal['type'] }}"
-                required>
-        </div>
+            <h2>Animal Information</h2>
+            <p class="animal-form__description">
+                Update the animal's basic information and adoption details.
+            </p>
 
-        <div class="animal-form__field">
-            <label for="breed">Breed</label>
-            <input type="text"
-                   id="breed"
-                   name="breed"
-                   value="{{ animal['breed'] }}"
-                   required>
-        </div>
+            <div class="animal-form__grid">
 
-        <div class="animal-form__field">
-            <label for="age_months">Age (months)</label>
-            <input type="number"
-                   id="age_months"
-                   name="age_months"
-                   value="{{ animal['age_months'] }}"
-                   min="0"
-                   required>
-        </div>
+                <div class="animal-form__field">
+                    <label for="name">Name</label>
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           value="{{ animal['name'] }}"
+                           required>
+                </div>
 
-        <div class="animal-form__field">
-            <label for="size">Size</label>
-            <select id="size" name="size" required>
-                <option value="Small" {% if animal['size'] == 'Small' %}selected{% endif %}>Small</option>
-                <option value="Medium" {% if animal['size'] == 'Medium' %}selected{% endif %}>Medium</option>
-                <option value="Large" {% if animal['size'] == 'Large' %}selected{% endif %}>Large</option>
-            </select>
-        </div>
+                <div class="animal-form__field">
+                    <label for="type">Animal Type</label>
+                    <input type="text"
+                           id="type"
+                           name="type"
+                           value="{{ animal['type'] }}"
+                           required>
+                </div>
 
-        <div class="animal-form__field">
-            <label for="sex">Sex</label>
-            <select id="sex" name="sex" required>
-                <option value="Male" {% if animal['sex'] == 'Male' %}selected{% endif %}>Male</option>
-                <option value="Female" {% if animal['sex'] == 'Female' %}selected{% endif %}>Female</option>
-            </select>
-        </div>
+                <div class="animal-form__field">
+                    <label for="breed">Breed</label>
+                    <input type="text"
+                           id="breed"
+                           name="breed"
+                           value="{{ animal['breed'] }}"
+                           required>
+                </div>
 
-        <div class="animal-form__field">
-            <label for="description">Description</label>
-            <textarea id="description"
-                      name="description"
-                      rows="5"
-                      required>{{ animal['description'] }}</textarea>
-        </div>
+                <div class="animal-form__field">
+                    <label for="age_months">Age (months)</label>
+                    <input type="number"
+                           id="age_months"
+                           name="age_months"
+                           value="{{ animal['age_months'] }}"
+                           min="0"
+                           required>
+                </div>
 
-        <div class="animal-form__field">
-            <label for="status">Status</label>
-            <select id="status" name="status" required>
-                <option value="available" {% if animal['status'] == 'available' %}selected{% endif %}>Available</option>
-                <option value="pending" {% if animal['status'] == 'pending' %}selected{% endif %}>Pending</option>
-                <option value="adopted" {% if animal['status'] == 'adopted' %}selected{% endif %}>Adopted</option>
-            </select>
-        </div>
+                <div class="animal-form__field">
+                    <label for="size">Size</label>
+                    <select id="size" name="size" required>
+                        <option value="Small" {% if animal['size'] == 'Small' %}selected{% endif %}>Small</option>
+                        <option value="Medium" {% if animal['size'] == 'Medium' %}selected{% endif %}>Medium</option>
+                        <option value="Large" {% if animal['size'] == 'Large' %}selected{% endif %}>Large</option>
+                    </select>
+                </div>
 
+                <div class="animal-form__field">
+                    <label for="sex">Sex</label>
+                    <select id="sex" name="sex" required>
+                        <option value="Male" {% if animal['sex'] == 'Male' %}selected{% endif %}>Male</option>
+                        <option value="Female" {% if animal['sex'] == 'Female' %}selected{% endif %}>Female</option>
+                    </select>
+                </div>
 
-        <hr>
+                <div class="animal-form__field animal-form__field--full">
+                    <label for="description">Description</label>
+                    <textarea id="description"
+                              name="description"
+                              rows="4"
+                              required>{{ animal['description'] }}</textarea>
+                </div>
 
-        <h2>Medical and Care Information</h2>
+                <div class="animal-form__field animal-form__field--full">
+                    <label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="available" {% if animal['status'] == 'available' %}selected{% endif %}>Available</option>
+                        <option value="pending" {% if animal['status'] == 'pending' %}selected{% endif %}>Pending</option>
+                        <option value="adopted" {% if animal['status'] == 'adopted' %}selected{% endif %}>Adopted</option>
+                    </select>
+                </div>
 
-        <div class="application-form__field">
-            <label for="vaccinations">Vaccinations</label>
-            <textarea id="vaccinations" name="vaccinations" rows="3" required>{{ animal['vaccinations'] or '' }}</textarea>
-        </div>
-
-        <div class="application-form__field">
-            <label for="is_spayed_neutered">Spayed/Neutered?</label>
-            <select id="is_spayed_neutered" name="is_spayed_neutered" required>
-                <option value="">Select an option</option>
-                <option value="1" {% if animal['is_spayed_neutered'] == 1 %}selected{% endif %}>Yes</option>
-                <option value="0" {% if animal['is_spayed_neutered'] == 0 %}selected{% endif %}>No</option>
-                <option value="unknown" {% if animal['is_spayed_neutered'] is none %}selected{% endif %}>Unknown</option>
-            </select>
-        </div>
-
-        <div class="application-form__field">
-            <label for="dietary_needs">Dietary Needs</label>
-            <textarea id="dietary_needs" name="dietary_needs" rows="3" required>{{ animal['dietary_needs'] or '' }}</textarea>
-        </div>
-
-        <div class="application-form__field">
-            <label for="behavior">Behavioral Information</label>
-            <textarea id="behavior" name="behavior" rows="3" required>{{ animal['behavior'] or '' }}</textarea>
-        </div>
-
-        <div class="application-form__field">
-            <label for="special_care">Special Care Requirements</label>
-            <textarea id="special_care" name="special_care" rows="3">{{ animal['special_care'] or '' }}</textarea>
+            </div>
         </div>
 
 
-        <button type="submit" class="animal-management__add-button">
-            Save Changes
-        </button>
+        <!-- Medical Information -->
+        <div class="animal-form__section">
+
+            <h2>Medical and Care Information</h2>
+            <p class="animal-form__description">
+                Update health records and additional care requirements.
+            </p>
+
+            <div class="animal-form__grid">
+
+                <div class="animal-form__field animal-form__field--full">
+                    <label for="vaccinations">Vaccinations</label>
+                    <textarea id="vaccinations"
+                              name="vaccinations"
+                              rows="3"
+                              required>{{ animal['vaccinations'] or '' }}</textarea>
+                </div>
+
+                <div class="animal-form__field">
+                    <label for="is_spayed_neutered">Spayed/Neutered?</label>
+                    <select id="is_spayed_neutered"
+                            name="is_spayed_neutered"
+                            required>
+                        <option value="">Select an option</option>
+                        <option value="1" {% if animal['is_spayed_neutered'] == 1 %}selected{% endif %}>Yes</option>
+                        <option value="0" {% if animal['is_spayed_neutered'] == 0 %}selected{% endif %}>No</option>
+                        <option value="unknown" {% if animal['is_spayed_neutered'] is none %}selected{% endif %}>Unknown</option>
+                    </select>
+                </div>
+
+                <div class="animal-form__field">
+                    <label for="dietary_needs">Dietary Needs</label>
+                    <textarea id="dietary_needs"
+                              name="dietary_needs"
+                              rows="3"
+                              required>{{ animal['dietary_needs'] or '' }}</textarea>
+                </div>
+
+                <div class="animal-form__field">
+                    <label for="behavior">Behavioral Information</label>
+                    <textarea id="behavior"
+                              name="behavior"
+                              rows="3"
+                              required>{{ animal['behavior'] or '' }}</textarea>
+                </div>
+
+                <div class="animal-form__field">
+                    <label for="special_care">Special Care Requirements</label>
+                    <textarea id="special_care"
+                              name="special_care"
+                              rows="3">{{ animal['special_care'] or '' }}</textarea>
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Form Actions -->
+        <div class="animal-form__actions">
+
+            <a href="{{ url_for('admin_animals.index') }}"
+               class="animal-form__cancel-button">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="animal-management__add-button">
+                Save Changes
+            </button>
+
+        </div>
 
     </form>
+
 </main>
+
+</html>

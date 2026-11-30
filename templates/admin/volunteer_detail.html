@@ -1,10 +1,10 @@
-<!-- Evan Stone and David Adams -->
 
 <head>
     <meta charset="UTF-8">
     <title>Volunteer Details - Admin</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
+
 <main class="animal-management">
 
     <div class="animal-management__toolbar">
@@ -21,96 +21,131 @@
 
     <div class="animal-form">
 
-        <h2>Applicant Information</h2>
+        <!-- Applicant Information -->
+        <section class="animal-form__section">
+            <h2>Applicant Information</h2>
 
-        <p>
-            <strong>Name:</strong>
-            {{ application['first_name'] }}
-            {{ application['last_name'] }}
-        </p>
+            <div class="animal-form__grid">
+                <div class="animal-form__field">
+                    <label>Name</label>
+                    <div class="application-review__value">
+                        {{ application['first_name'] }}
+                        {{ application['last_name'] }}
+                    </div>
+                </div>
 
-        <p>
-            <strong>Email:</strong>
-            {{ application['email'] }}
-        </p>
-
-        <h2>Volunteer Opportunity</h2>
-
-        <p>
-            <strong>Opportunity:</strong>
-            {{ application['opportunity_title'] }}
-        </p>
-
-        <p>
-            <strong>Shift Date:</strong>
-            {{ application['shift_date'] }}
-        </p>
-
-        <p>
-            <strong>Shift Time:</strong>
-            {{ application['time_start'] }}
-            - {{ application['time_end'] }}
-        </p>
-
-        <h2>Application Information</h2>
-
-        <p>
-            <strong>Submitted:</strong>
-            {{ application['submitted_at'] }}
-        </p>
-
-        <p>
-            {{ application['application_info'] }}
-        </p>
-
-        <hr>
-
-        <h2>Administrative Review</h2>
-
-        <form method="POST" class="animal-form">
-
-            <div class="animal-form__field">
-                <label for="status">Application Status</label>
-
-                <select id="status" name="status" required>
-                    <option value="pending"
-                        {% if application['status'] == 'pending' %}selected{% endif %}>
-                        Pending
-                    </option>
-
-                    <option value="approved"
-                        {% if application['status'] == 'approved' %}selected{% endif %}>
-                        Approved
-                    </option>
-
-                    <option value="rejected"
-                        {% if application['status'] == 'rejected' %}selected{% endif %}>
-                        Rejected
-                    </option>
-                </select>
+                <div class="animal-form__field">
+                    <label>Email</label>
+                    <div class="application-review__value">
+                        {{ application['email'] }}
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <div class="animal-form__field">
-                <label for="notes">Administrative Notes</label>
+        <!-- Volunteer Opportunity -->
+        <section class="animal-form__section">
+            <h2>Volunteer Opportunity</h2>
 
-                <textarea id="notes"
-                          name="notes"
-                          rows="5">{{ application['notes'] or '' }}</textarea>
+            <div class="animal-form__grid">
+                <div class="animal-form__field animal-form__field--full">
+                    <label>Opportunity</label>
+                    <div class="application-review__value">
+                        {{ application['opportunity_title'] }}
+                    </div>
+                </div>
+
+                <div class="animal-form__field">
+                    <label>Shift Date</label>
+                    <div class="application-review__value">
+                        {{ application['shift_date'] }}
+                    </div>
+                </div>
+
+                <div class="animal-form__field">
+                    <label>Shift Time</label>
+                    <div class="application-review__value">
+                        {{ application['time_start'] }}
+                        - {{ application['time_end'] }}
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <button type="submit"
-                    class="animal-management__add-button">
-                Save Changes
-            </button>
+        <!-- Application Information -->
+        <section class="animal-form__section">
+            <h2>Application Information</h2>
 
-        </form>
+            <div class="animal-form__grid">
+                <div class="animal-form__field animal-form__field--full">
+                    <label>Submitted</label>
+                    <div class="application-review__value">
+                        {{ application['submitted_at'] }}
+                    </div>
+                </div>
 
-        {% if application['reviewed_at'] %}
-            <p>
-                <strong>Last Reviewed:</strong>
-                {{ application['reviewed_at'] }}
-            </p>
-        {% endif %}
+                <div class="animal-form__field animal-form__field--full">
+                    <label>Applicant's Message</label>
+                    <div class="application-review__value application-review__message">
+                        {{ application['application_info'] }}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Administrative Review -->
+        <section class="animal-form__section">
+            <h2>Administrative Review</h2>
+
+            <form method="POST" class="animal-form">
+
+                <div class="animal-form__grid">
+                    <div class="animal-form__field">
+                        <label for="status">Application Status</label>
+
+                        <select id="status" name="status" required>
+                            <option value="pending"
+                                {% if application['status'] == 'pending' %}selected{% endif %}>
+                                Pending
+                            </option>
+
+                            <option value="approved"
+                                {% if application['status'] == 'approved' %}selected{% endif %}>
+                                Approved
+                            </option>
+
+                            <option value="rejected"
+                                {% if application['status'] == 'rejected' %}selected{% endif %}>
+                                Rejected
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="animal-form__field animal-form__field--full">
+                        <label for="notes">Administrative Notes</label>
+
+                        <textarea id="notes"
+                                  name="notes"
+                                  rows="5">{{ application['notes'] or '' }}</textarea>
+                    </div>
+                </div>
+
+                {% if application['reviewed_at'] %}
+                    <p class="application-review__reviewed">
+                        <strong>Last Reviewed:</strong>
+                        {{ application['reviewed_at'] }}
+                    </p>
+                {% endif %}
+
+                <div class="animal-form__actions">
+                    <button type="submit"
+                            class="animal-management__add-button">
+                        Save Changes
+                    </button>
+                </div>
+
+            </form>
+        </section>
 
     </div>
 

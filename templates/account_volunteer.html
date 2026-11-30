@@ -14,6 +14,7 @@
   <body>
     <!-- Navigation Bar -->
     <!-- Template from (https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar) -->
+
     {% include 'reusable/navbar.html' %}
 
     <div class="account-layout">
@@ -53,110 +54,71 @@
           <p>View your submitted volunteer applications.</p>
         </div>
 
-        <section class="account-section">
-          <h2>Personal Information</h2>
+        {% if applications %}
 
-          <form method="POST" action="{{ url_for('account.update') }}">
-            <div class="account-form__field">
-              <label for="first_name">First Name</label>
-              <input
-                type="text"
-                id="first_name"
-                name="first_name"
-                value="{{ user['first_name'] }}"
-                required
-              />
-            </div>
+        <div class="animal-table-wrapper">
+          <table class="animal-table">
+            <thead>
+              <tr>
+                <th>Opportunity</th>
+                <th>Shift Date</th>
+                <th>Shift Time</th>
+                <th>Submitted</th>
+                <th>Status</th>
+              </tr>
+            </thead>
 
-            <div class="account-form__field">
-              <label for="last_name">Last Name</label>
-              <input
-                type="text"
-                id="last_name"
-                name="last_name"
-                value="{{ user['last_name'] }}"
-                required
-              />
-            </div>
+            <tbody>
+              {% for application in applications %}
 
-            <div class="account-form__field">
-              <label for="email">Email Address</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ user['email'] }}"
-                required
-              />
-            </div>
+              <tr
+                class="application-row"
+                onclick="window.location.href='{{ url_for(
+                                        'admin_applications.volunteer_detail',
+                                        volunteer_id=application['volunteer_id']
+                                    ) }}'"
+                tabindex="0"
+                role="link"
+                onkeydown="
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    this.click();
+                  }
+                "
+                aria-label="View volunteer application from {{ application['first_name'] }} {{ application['last_name'] }}"
+              >
+                <td>{{ application["opportunity_title"] }}</td>
 
-            <div class="account-form__field">
-              <label for="phone">Phone Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                value="{{ user['phone'] or '' }}"
-              />
-            </div>
+                <td>{{ application["shift_date"] }}</td>
 
-            <button type="submit">Save Changes</button>
-          </form>
-        </section>
+                <td>
+                  {{ application["time_start"] }} - {{ application["time_end"]
+                  }}
+                </td>
 
-        <section class="account-section">
-          <h2>Account Information</h2>
+                <td>{{ application["submitted_at"] }}</td>
 
-          <p>
-            <strong>Account ID:</strong>
-            {{ user['user_id'] }}
-          </p>
+                <td>
+                  <span
+                    class="animal-status status-{{ application['status']|lower }}"
+                  >
+                    {{ application["status"]|capitalize }}
+                  </span>
+                </td>
+              </tr>
 
-          <p>
-            <strong>Member Since:</strong>
-            {{ user['created_at'] }}
-          </p>
-        </section>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
 
-        <section class="account-section">
-          <h2>Change Password</h2>
+        {% else %}
 
-          <form method="POST" action="{{ url_for('account.change_password') }}">
-            <div class="account-form__field">
-              <label for="current_password">Current Password</label>
-              <input
-                type="password"
-                id="current_password"
-                name="current_password"
-                required
-              />
-            </div>
+        <p class="animal-management__empty">
+          No volunteer applications have been submitted yet.
+        </p>
 
-            <div class="account-form__field">
-              <label for="new_password">New Password</label>
-              <input
-                type="password"
-                id="new_password"
-                name="new_password"
-                minlength="8"
-                required
-              />
-            </div>
-
-            <div class="account-form__field">
-              <label for="confirm_password">Confirm New Password</label>
-              <input
-                type="password"
-                id="confirm_password"
-                name="confirm_password"
-                minlength="8"
-                required
-              />
-            </div>
-
-            <button type="submit">Change Password</button>
-          </form>
-        </section>
+        {% endif %}
       </main>
     </div>
   </body>
