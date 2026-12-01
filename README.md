@@ -119,3 +119,12 @@ Administrators can:
 - The project is intended to run locally for demonstration purposes.
 - Uploaded animal images are stored in `static/images/animals/`.
 - The submitted project includes its configuration file and database.
+
+## Free HTML Templates Used
+
+Animal Listing Search Bar: https://www.w3schools.com/howto/howto_css_searchbar.asp
+Website Navigation Bar: https://www.quackit.com/html/html_editors/scratchpad/?example=/html/templates/navbars/split_navbar
+Animal Listing Filter: https://github.com/mmrahmanbappi/100-vanilla-javascript-projects/tree/main/10-ecommerce-business/073-product-filter-sort
+Adoption/Volunteer Application: https://formbold.com/templates/address-form-template
+Contact Us Form: https://formbold.com/templates/contact-form
+Login/Registration UI: https://colorlib.com/wp/template/login-page-10/
