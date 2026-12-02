@@ -1,55 +1,64 @@
 <!-- Evan Stone and David Adams -->
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
+  <head>
+    <meta charset="UTF-8" />
     <title>Create Volunteer Shift</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
-
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
     <!-- Copy your admin navigation bar here -->
 
     <main class="animal-management">
+      <h1>Add Shift</h1>
+      <h2>{{ opportunity['title'] }}</h2>
 
-        <h1>Add Shift</h1>
-        <h2>{{ opportunity['title'] }}</h2>
+      <form method="POST" class="application-form">
+        <div class="application-form__field">
+          <label for="shift_date">Date</label>
+          <input type="date" id="shift_date" name="shift_date" required />
+        </div>
 
-        <form method="POST" class="application-form">
+        <div class="application-form__field">
+          <label for="time_start">Start Time</label>
+          <input type="time" id="time_start" name="time_start" required />
+        </div>
 
-            <div class="application-form__field">
-                <label for="shift_date">Date</label>
-                <input type="date" id="shift_date" name="shift_date" required>
-            </div>
+        <div class="application-form__field">
+          <label for="time_end">End Time</label>
+          <input type="time" id="time_end" name="time_end" required />
+        </div>
 
-            <div class="application-form__field">
-                <label for="time_start">Start Time</label>
-                <input type="time" id="time_start" name="time_start" required>
-            </div>
+        <div class="application-form__field">
+          <label for="capacity">Volunteer Capacity</label>
+          <input
+            type="number"
+            id="capacity"
+            name="capacity"
+            min="1"
+            value="1"
+            required
+          />
+        </div>
 
-            <div class="application-form__field">
-                <label for="time_end">End Time</label>
-                <input type="time" id="time_end" name="time_end" required>
-            </div>
+        <div class="application-form__actions">
+          <button type="submit" class="btn btn-primary">Create Shift</button>
 
-            <div class="application-form__field">
-                <label for="capacity">Volunteer Capacity</label>
-                <input type="number" id="capacity" name="capacity" min="1" value="1" required>
-            </div>
-
-            <button type="submit">Create Shift</button>
-
-            <a href="{{ url_for(
-                'admin_volunteering.shifts',
-                opportunity_id=opportunity['opportunity_id']
-            ) }}">
-                Cancel
-            </a>
-
-        </form>
-
+          <a
+            href="{{ url_for(
+        'admin_volunteering.shifts',
+        opportunity_id=opportunity['opportunity_id']
+    ) }}"
+            class="btn btn-secondary"
+          >
+            Cancel
+          </a>
+        </div>
+      </form>
     </main>
-
-</body>
+  </body>
 </html>

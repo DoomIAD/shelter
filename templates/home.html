@@ -105,206 +105,229 @@
     </main>
 
     <script>
-      const $ = (s, r = document) => r.querySelector(s);
-      const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+            const $ = (s, r = document) => r.querySelector(s);
+            const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
-      // Fields that get a checkbox group in the sidebar
-      const FACETS = ["type", "breed", "size", "sex"];
-      const SIZE_ORDER = ["Small", "Medium", "Large"];
-      const SORTS = {
-        name: (a, b) => a.name.localeCompare(b.name),
-        name_desc: (a, b) => b.name.localeCompare(a.name),
-        young: (a, b) => a.age_months - b.age_months,
-        old: (a, b) => b.age_months - a.age_months,
-      };
+            // Fields that get a checkbox group in the sidebar
+            const FACETS = ["type", "breed", "size", "sex"];
+            const SIZE_ORDER = ["Small", "Medium", "Large"];
+            const SORTS = {
+              name: (a, b) => a.name.localeCompare(b.name),
+              name_desc: (a, b) => b.name.localeCompare(a.name),
+              young: (a, b) => a.age_months - b.age_months,
+              old: (a, b) => b.age_months - a.age_months,
+            };
 
-      // REAL data taken from our table
-      const P = {{ animals | tojson }};
-      // Animal IDs favorited by the currently logged-in user
-      const FAVORITES = new Set(
-          {{ favorites | tojson }}.map(Number)
-      );
+            // REAL data taken from our table
+            const P = {{ animals | tojson }};
+            // Animal IDs favorited by the currently logged-in user
+            const FAVORITES = new Set(
+                {{ favorites | tojson }}.map(Number)
+            );
 
-      let chips = []; // [label, input element] for each active filter
+            let chips = []; // [label, input element] for each active filter
 
-      // Makes a list of only available animals
-      const availableAnimals = P.filter((p) => p.status === "available");
+            // Makes a list of only available animals
+            const availableAnimals = P.filter((p) => p.status === "available");
 
-      // Build or update facet checkboxes dynamically
-      function updateFacets(s) {
-        FACETS.forEach((f) => {
+            // Build or update facet checkboxes dynamically
+            function updateFacets(s) {
+              FACETS.forEach((f) => {
 
-          // Get animals matching every filter EXCEPT the current facet
-          const matching = availableAnimals.filter((p) =>
-            FACETS.every((other) =>
-              other === f || !s[other].length || s[other].includes(p[other])
-            ) &&
-            p.age_months >= s.min &&
-            p.age_months <= s.max &&
-            (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
-            (!s.search ||
-              p.name.toLowerCase().includes(s.search) ||
-              p.breed.toLowerCase().includes(s.search) ||
-              p.type.toLowerCase().includes(s.search))
-          );
-
-          // Get the currently selected values for this facet
-          const selected = s[f];
-
-          // Get options available in the remaining matching animals
-          const availableValues = [...new Set(matching.map((p) => p[f]))];
-
-          // Keep selected options visible, even if they no longer match
-          const vals = [...new Set([...availableValues, ...selected])].sort(
-            (a, b) =>
-              f === "size"
-                ? SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
-                : a.localeCompare(b)
-          );
-
-          // Rebuild the checkbox group
-          $(`[data-facet=${f}]`).innerHTML = vals.map((v) => {
-            const count = matching.filter((p) => p[f] === v).length;
-            const checked = selected.includes(v);
-
-            return `
-              <label class="c">
-                <input
-                  type="checkbox"
-                  name="${f}"
-                  value="${v}"
-                  ${checked ? "checked" : ""}
-                  ${count === 0 && !checked ? "disabled" : ""}
-                >
-                ${v}
-                <span class="n">${count}</span>
-              </label>
-            `;
-          }).join("");
-        });
-      }
-
-      //====================================================================================================================================
-
-      // Read the current filters from the form
-      function state() {
-          const s = {
-              min: $("#mn").value !== "" ? Number($("#mn").value) * 12 : 0,
-              max: $("#mx").value !== "" ? Number($("#mx").value) * 12 : Infinity,
-              sort: $("#sort").value,
-              search: $("#search").value.trim().toLowerCase(),
-              favoritesOnly: $("#favorites-only")?.checked ?? false
-          };
-
-          FACETS.forEach(
-              (f) => (s[f] = $$(`[name=${f}]:checked`).map((i) => i.value)),
-          );
-
-          return s;
-      }
-
-      // ==========================================================================================
-
-      // Filter logic
-      function run() {
-        const s = state();
-        updateFacets(s);
-
-        // Filters out animals not marked as "available"
-        // Filters out items provided by filters FACETS
-        // Filters out things in the search bar (name, breed, type)
-        const list = P.filter(
-            (p) =>
-                p.status === "available" &&
-                FACETS.every((f) => !s[f].length || s[f].includes(p[f])) &&
-                p.age_months >= s.min &&
-                p.age_months <= s.max &&
-
-                // Only show favorited animals when selected
-                (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
-
-                (!s.search ||
+                // Get animals matching every filter EXCEPT the current facet
+                const matching = availableAnimals.filter((p) =>
+                  FACETS.every((other) =>
+                    other === f || !s[other].length || s[other].includes(p[other])
+                  ) &&
+                  p.age_months >= s.min &&
+                  p.age_months <= s.max &&
+                  (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
+                  (!s.search ||
                     p.name.toLowerCase().includes(s.search) ||
                     p.breed.toLowerCase().includes(s.search) ||
-                    p.type.toLowerCase().includes(s.search)),
-        ).sort(SORTS[s.sort]);
+                    p.type.toLowerCase().includes(s.search))
+                );
 
-        // Shows out of how many available animals you are being shown
-        const availableCount = P.filter((p) => p.status === "available").length;
-        $("#cnt").textContent = `${list.length} of ${availableCount} animals`;
+                // Get the currently selected values for this facet
+                const selected = s[f];
 
-        // applied filter chips (the things above the results)
-        chips = [
-              ...FACETS.flatMap((f) =>
-                  $$(`[name=${f}]:checked`).map((i) => [i.value, i]),
-              ),
+                // Get options available in the remaining matching animals
+                const availableValues = [...new Set(matching.map((p) => p[f]))];
 
-              s.favoritesOnly && ["Favorites", $("#favorites-only")],
+                // Keep selected options visible, even if they no longer match
+                const vals = [...new Set([...availableValues, ...selected])].sort(
+                  (a, b) =>
+                    f === "size"
+                      ? SIZE_ORDER.indexOf(a) - SIZE_ORDER.indexOf(b)
+                      : a.localeCompare(b)
+                );
 
-              s.min && ["Age " + s.min + "+", $("#mn")],
+                // Rebuild the checkbox group
+                $(`[data-facet=${f}]`).innerHTML = vals.map((v) => {
+                  const count = matching.filter((p) => p[f] === v).length;
+                  const checked = selected.includes(v);
 
-              s.max !== Infinity && ["Age up to " + s.max + " months", $("#mx")],
-          ].filter(Boolean);
+                  return `
+                    <label class="c">
+                      <input
+                        type="checkbox"
+                        name="${f}"
+                        value="${v}"
+                        ${checked ? "checked" : ""}
+                        ${count === 0 && !checked ? "disabled" : ""}
+                      >
+                      ${v}
+                      <span class="n">${count}</span>
+                    </label>
+                  `;
+                }).join("");
+              });
+            }
 
-        $("#chips").innerHTML =
-          chips
-            .map(
-              ([label], i) =>
-                `<button type="button" data-i="${i}" aria-label="Remove filter ${label}">${label} ✕</button>`,
-            )
-            .join("") +
-          (chips.length
-            ? '<button type="button" data-all>Clear all</button>'
-            : "");
+            //====================================================================================================================================
 
-        // Display of animals
-        $("#grid").innerHTML = list.length
-          ? list
-              .map(
-                (p) =>
-                  `
-                  <a href="animal_listing/${p.animal_id}" class="animal-card-link">
-                    <article class="pd" href="animal_listing/${p.animal_id}">
-                      <div class="sw3">
-                        <img
-                          src="/static/images/animals/${p.animal_id}.jpg"
-                          onerror="this.onerror=null; this.src='/static/images/animals/default.jpg';"
-                          alt="${p.name}"
-                          class="animal-thumbnail"
-                        >
-                      </div>
-                      <div class="t">
-                        <b>${p.name}</b>
-                        ${p.breed}<br>
-                        Age ${
-                          p.age_months >= 12
-                            ? `${Math.round(p.age_months / 12)} ${Math.round(p.age_months / 12) === 1 ? "year" : "years"}`
-                            : `${p.age_months} months`
-                        } · ${p.size} · ${p.sex}
-                      </div>
-                    </article>
-                    </a>
-                    `,
-              )
-              .join("")
-          : '<p class="none2">No animals match. Try removing a filter.</p>';
-      }
+            // Read the current filters from the form
+            function state() {
+                const s = {
+                    min: $("#mn").value !== "" ? Number($("#mn").value) * 12 : 0,
+                    max: $("#mx").value !== "" ? Number($("#mx").value) * 12 : Infinity,
+                    sort: $("#sort").value,
+                    search: $("#search").value.trim().toLowerCase(),
+                    favoritesOnly: $("#favorites-only")?.checked ?? false
+                };
 
-      // Update page after events
-      $("#flt").addEventListener("input", run);
-      $("#sort").addEventListener("change", run);
-      $("#search").addEventListener("input", run);
-      $("#chips").addEventListener("click", (e) => {
-        const b = e.target.closest("button");
-        if (!b) return;
-        if ("all" in b.dataset) {
-          $("#flt").reset();
-        } else {
-          const el = chips[b.dataset.i][1];
-          if (el.type === "number") el.value = "";
-          else el.checked = el.defaultChecked;
-        }
-        run();
+                FACETS.forEach(
+                    (f) => (s[f] = $$(`[name=${f}]:checked`).map((i) => i.value)),
+                );
+
+                return s;
+            }
+
+            // ==========================================================================================
+
+            // Filter logic
+            function run() {
+              const s = state();
+              updateFacets(s);
+
+              // Filters out animals not marked as "available"
+              // Filters out items provided by filters FACETS
+              // Filters out things in the search bar (name, breed, type)
+              const list = P.filter(
+                  (p) =>
+                      p.status === "available" &&
+                      FACETS.every((f) => !s[f].length || s[f].includes(p[f])) &&
+                      p.age_months >= s.min &&
+                      p.age_months <= s.max &&
+
+                      // Only show favorited animals when selected
+                      (!s.favoritesOnly || FAVORITES.has(Number(p.animal_id))) &&
+
+                      (!s.search ||
+                          p.name.toLowerCase().includes(s.search) ||
+                          p.breed.toLowerCase().includes(s.search) ||
+                          p.type.toLowerCase().includes(s.search)),
+              ).sort(SORTS[s.sort]);
+
+              // Shows out of how many available animals you are being shown
+              const availableCount = P.filter((p) => p.status === "available").length;
+              $("#cnt").textContent = `${list.length} of ${availableCount} animals`;
+
+              // applied filter chips (the things above the results)
+              chips = [
+                    ...FACETS.flatMap((f) =>
+                        $$(`[name=${f}]:checked`).map((i) => [i.value, i]),
+                    ),
+
+                    s.favoritesOnly && ["Favorites", $("#favorites-only")],
+
+                    s.min && ["Age " + s.min + "+", $("#mn")],
+
+                    s.max !== Infinity && ["Age up to " + s.max + " months", $("#mx")],
+                ].filter(Boolean);
+
+              $("#chips").innerHTML =
+                chips
+                  .map(
+                    ([label], i) =>
+                      `<button type="button" data-i="${i}" aria-label="Remove filter ${label}">${label} ✕</button>`,
+                  )
+                  .join("") +
+                (chips.length
+                  ? '<button type="button" data-all>Clear all</button>'
+                  : "");
+
+              // Display of animals
+              $("#grid").innerHTML = list.length
+                ? list
+                    .map(
+                      (p) =>
+                        `
+                        <a href="animal_listing/${p.animal_id}" class="animal-card-link">
+                          <article class="pd" href="animal_listing/${p.animal_id}">
+                            <div class="sw3">
+                              <img
+                                src="/static/images/animals/${p.animal_id}.jpg"
+                                onerror="this.onerror=null; this.src='/static/images/animals/default.jpg';"
+                                alt="${p.name}"
+                                class="animal-thumbnail"
+                              >
+                            </div>
+                            <div class="t">
+                              <b>${p.name}</b>
+                              ${p.breed}<br>
+                              Age ${
+                                p.age_months >= 12
+                                  ? `${Math.round(p.age_months / 12)} ${Math.round(p.age_months / 12) === 1 ? "year" : "years"}`
+                                  : `${p.age_months} months`
+                              } · ${p.size} · ${p.sex}
+                            </div>
+                          </article>
+                          </a>
+                          `,
+                    )
+                    .join("")
+                : '<p class="none2">No animals match. Try removing a filter.</p>';
+            }
+
+            // Update page after events
+            $("#flt").addEventListener("input", run);
+            $("#sort").addEventListener("change", run);
+            $("#search").addEventListener("input", run);
+            $("#chips").addEventListener("click", (e) => {
+          const b = e.target.closest("button");
+          if (!b) return;
+
+          if ("all" in b.dataset) {
+              // Clear all facet checkboxes
+              FACETS.forEach((f) => {
+                  $$(`[name="${f}"]`).forEach((el) => {
+                      el.checked = false;
+                  });
+              });
+
+              // Clear age filters
+              $("#mn").value = "";
+              $("#mx").value = "";
+
+              // Clear search
+              $("#search").value = "";
+
+              // Clear favorites
+              const favorites = $("#favorites-only");
+              if (favorites) favorites.checked = false;
+
+          } else {
+              const el = chips[Number(b.dataset.i)][1];
+
+              if (el.type === "checkbox") {
+                  el.checked = false;
+              } else if (el.type === "number") {
+                  el.value = "";
+              }
+          }
+
+          run();
       });
 
       run();

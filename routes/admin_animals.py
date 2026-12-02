@@ -333,3 +333,58 @@ def edit(animal_id):
         "admin/edit_animal.html",
         animal=animal
     )
+
+@admin_animals.route("/delete/<int:animal_id>", methods=["POST"])
+@admin_required
+def delete(animal_id):
+    conn = get_db()
+
+    try:
+        # Get the animal before deleting it
+        animal = conn.execute(
+            "SELECT * FROM Animals WHERE animal_id = ?",
+            (animal_id,)
+        ).fetchone()
+
+        if animal is None:
+            flash("Animal not found.")
+            return redirect(url_for("admin_animals.index"))
+
+        # Delete associated medical records first
+        conn.execute(
+            "DELETE FROM MedicalRecords WHERE animal_id = ?",
+            (animal_id,)
+        )
+
+        # Delete the animal
+        conn.execute(
+            "DELETE FROM Animals WHERE animal_id = ?",
+            (animal_id,)
+        )
+
+        conn.commit()
+
+        # Delete the animal's uploaded image, if one exists
+        image_extension = animal["image_path"]
+
+        if image_extension:
+            image_path = os.path.join(
+                current_app.static_folder,
+                "images",
+                "animals",
+                f"{animal_id}.{image_extension}"
+            )
+
+            if os.path.exists(image_path):
+                os.remove(image_path)
+
+        flash(f"{animal['name']} was successfully deleted.")
+
+    except Exception:
+        conn.rollback()
+        raise
+
+    finally:
+        conn.close()
+
+    return redirect(url_for("admin_animals.index"))

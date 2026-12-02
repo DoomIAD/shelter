@@ -71,22 +71,7 @@
             <tbody>
               {% for application in applications %}
 
-              <tr
-                class="application-row"
-                onclick="window.location.href='{{ url_for(
-                                        'admin_applications.volunteer_detail',
-                                        volunteer_id=application['volunteer_id']
-                                    ) }}'"
-                tabindex="0"
-                role="link"
-                onkeydown="
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    this.click();
-                  }
-                "
-                aria-label="View volunteer application from {{ application['first_name'] }} {{ application['last_name'] }}"
-              >
+              <tr class="application-row">
                 <td>{{ application["opportunity_title"] }}</td>
 
                 <td>{{ application["shift_date"] }}</td>

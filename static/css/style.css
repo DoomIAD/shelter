@@ -1656,3 +1656,89 @@ tbody tr:hover {
     box-sizing: border-box;
   }
 }
+.application-form__actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* Submit button */
+.btn-primary {
+  background-color: #963f3f;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #963f3f;
+}
+
+/* Cancel button */
+.btn-secondary {
+  background-color: #6c757d;
+  color: white;
+}
+
+.btn-secondary:hover {
+  background-color: #5a6268;
+}
+
+.animal-delete-button {
+  background-color: #f8e8e6;
+  color: #a34f49;
+  border: 1px solid #e8c7c3;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+}
+
+.animal-delete-button:hover {
+  background-color: #a34f49;
+  color: #ffffff;
+  border-color: #a34f49;
+}
+
+.animal-delete-button i {
+  margin-right: 4px;
+}
+.animal-edit-button {
+  display: inline-block;
+  background-color: #e8efe7;
+  color: #557354;
+  border: 1px solid #cbd9c8;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.animal-edit-button:hover {
+  background-color: #557354;
+  color: #ffffff;
+  border-color: #557354;
+}
+
+.animal-edit-button i {
+  margin-right: 4px;
+}

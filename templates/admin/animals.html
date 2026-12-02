@@ -95,9 +95,21 @@
                 <td>
                   <a
                     href="{{ url_for('admin_animals.edit', animal_id=animal['animal_id']) }}"
+                    class="animal-edit-button"
                   >
-                    Edit
+                    <i class="fa fa-pencil"></i> Edit
                   </a>
+
+                  <form
+                    action="{{ url_for('admin_animals.delete', animal_id=animal['animal_id']) }}"
+                    method="POST"
+                    style="display: inline"
+                    onsubmit="return confirm('Are you sure you want to delete {{ animal['name'] }}? This action cannot be undone.');"
+                  >
+                    <button type="submit" class="animal-delete-button">
+                      <i class="fa fa-trash"></i> Delete
+                    </button>
+                  </form>
                 </td>
               </tr>
               {% endfor %}

@@ -119,38 +119,82 @@ def edit_opportunity(opportunity_id):
     )
 
 
-@admin_volunteering.route("/opportunities/<int:opportunity_id>/delete", methods=["POST"])
+
+@admin_volunteering.route(
+    "/opportunities/<int:opportunity_id>/delete",
+    methods=["POST"]
+)
 @admin_required
 def delete_opportunity(opportunity_id):
     conn = get_db()
 
-    shift_count = conn.execute(
-        """
-        SELECT COUNT(*)
-        FROM VolunteerShifts
-        WHERE opportunity_id = ?
-        """,
-        (opportunity_id,)
-    ).fetchone()[0]
+    try:
+        # Check whether the opportunity exists
+        opportunity = conn.execute(
+            """
+            SELECT opportunity_id
+            FROM VolunteerOpportunities
+            WHERE opportunity_id = ?
+            """,
+            (opportunity_id,)
+        ).fetchone()
 
-    if shift_count > 0:
+        if opportunity is None:
+            flash("Volunteer opportunity not found.")
+            return redirect(url_for("admin_volunteering.opportunities"))
+
+        # Check whether any shifts have volunteer applications
+        application_count = conn.execute(
+            """
+            SELECT COUNT(*)
+            FROM VolunteerApplications
+            WHERE shift_id IN (
+                SELECT shift_id
+                FROM VolunteerShifts
+                WHERE opportunity_id = ?
+            )
+            """,
+            (opportunity_id,)
+        ).fetchone()[0]
+
+        if application_count > 0:
+            flash(
+                "Cannot delete this opportunity because its shifts "
+                "have volunteer applications. Remove the applications first."
+            )
+            return redirect(url_for("admin_volunteering.opportunities"))
+
+        # Delete associated shifts
+        conn.execute(
+            """
+            DELETE FROM VolunteerShifts
+            WHERE opportunity_id = ?
+            """,
+            (opportunity_id,)
+        )
+
+        # Delete the opportunity
+        conn.execute(
+            """
+            DELETE FROM VolunteerOpportunities
+            WHERE opportunity_id = ?
+            """,
+            (opportunity_id,)
+        )
+
+        conn.commit()
+
+        flash("Volunteer opportunity and its shifts deleted successfully.")
+
+    except Exception as e:
+        conn.rollback()
+        flash(f"Error deleting volunteer opportunity: {str(e)}")
+
+    finally:
         conn.close()
-        flash("Cannot delete an opportunity that still has shifts. Remove its shifts first.")
-        return redirect(url_for("admin_volunteering.opportunities"))
 
-    conn.execute(
-        """
-        DELETE FROM VolunteerOpportunities
-        WHERE opportunity_id = ?
-        """,
-        (opportunity_id,)
-    )
-
-    conn.commit()
-    conn.close()
-
-    flash("Volunteer opportunity deleted.")
     return redirect(url_for("admin_volunteering.opportunities"))
+
 
 @admin_volunteering.route("/opportunities/<int:opportunity_id>/shifts")
 @admin_required
@@ -357,6 +401,7 @@ def edit_shift(opportunity_id, shift_id):
     )
 
 
+
 @admin_volunteering.route(
     "/opportunities/<int:opportunity_id>/shifts/<int:shift_id>/delete",
     methods=["POST"]
@@ -365,49 +410,57 @@ def edit_shift(opportunity_id, shift_id):
 def delete_shift(opportunity_id, shift_id):
     conn = get_db()
 
-    shift = conn.execute(
-        """
-        SELECT *
-        FROM VolunteerShifts
-        WHERE shift_id = ? AND opportunity_id = ?
-        """,
-        (shift_id, opportunity_id)
-    ).fetchone()
+    try:
+        # Check that the shift exists and belongs to this opportunity
+        shift = conn.execute(
+            """
+            SELECT shift_id
+            FROM VolunteerShifts
+            WHERE shift_id = ? AND opportunity_id = ?
+            """,
+            (shift_id, opportunity_id)
+        ).fetchone()
 
-    if shift is None:
+        if shift is None:
+            flash("Shift not found.")
+            return redirect(url_for(
+                "admin_volunteering.shifts",
+                opportunity_id=opportunity_id
+            ))
+
+        # Delete all volunteer applications associated with this shift
+        conn.execute(
+            """
+            DELETE FROM VolunteerApplications
+            WHERE shift_id = ?
+            """,
+            (shift_id,)
+        )
+
+        # Delete the shift
+        conn.execute(
+            """
+            DELETE FROM VolunteerShifts
+            WHERE shift_id = ? AND opportunity_id = ?
+            """,
+            (shift_id, opportunity_id)
+        )
+
+        # Save both deletions
+        conn.commit()
+
+        flash(
+            "Volunteer shift and its associated applications "
+            "deleted successfully."
+        )
+
+    except Exception as e:
+        conn.rollback()
+        flash(f"Error deleting volunteer shift: {str(e)}")
+
+    finally:
         conn.close()
-        flash("Shift not found.")
-        return redirect(url_for(
-            "admin_volunteering.shifts",
-            opportunity_id=opportunity_id
-        ))
 
-    application_count = conn.execute(
-        """
-        SELECT COUNT(*)
-        FROM VolunteerApplications
-        WHERE shift_id = ?
-        """,
-        (shift_id,)
-    ).fetchone()[0]
-
-    if application_count > 0:
-        conn.close()
-        flash("Cannot delete a shift that has volunteer applications.")
-        return redirect(url_for(
-            "admin_volunteering.shifts",
-            opportunity_id=opportunity_id
-        ))
-
-    conn.execute(
-        "DELETE FROM VolunteerShifts WHERE shift_id = ?",
-        (shift_id,)
-    )
-
-    conn.commit()
-    conn.close()
-
-    flash("Volunteer shift deleted.")
     return redirect(url_for(
         "admin_volunteering.shifts",
         opportunity_id=opportunity_id
